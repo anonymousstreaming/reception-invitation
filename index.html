@@ -55,7 +55,7 @@ img,svg{display:block;max-width:100%}
    (no transition — it is gone immediately), so the invitation underneath
    is visible through the widening gap while the curtains are still
    parting, instead of only after they have fully opened. */
-#curtainStage.open{background:transparent}
+#curtainStage.open{background:transparent;pointer-events:none}
 .curtain{position:absolute;top:0;bottom:0;width:50.6%;z-index:2;transition:transform 1.2s cubic-bezier(.22,.75,.25,1);will-change:transform;background-color:#a37f2e;background-image:linear-gradient(90deg,rgba(60,40,6,.20),transparent 30%,rgba(255,244,200,.10) 55%,rgba(60,40,6,.24)),repeating-linear-gradient(90deg,rgba(70,48,8,.16) 0 3px,transparent 3px 27px),repeating-linear-gradient(90deg,#6e5416 0,#8a6d2b 12px,#b28c38 26px,#dcbc63 40px,#f6e7b2 50px,#dcbc63 60px,#b28c38 74px,#8a6d2b 88px,#6e5416 100px)}
 .curtain::before{content:"";position:absolute;top:0;bottom:0;width:8px;z-index:1;background:repeating-linear-gradient(45deg,#8a6d2b 0 6px,#f2dd9a 6px 12px,#a37f2e 12px 18px);box-shadow:0 0 6px rgba(58,40,6,.35)}
 .curtain.left::before{right:0}
@@ -72,9 +72,14 @@ img,svg{display:block;max-width:100%}
 .valance{position:absolute;top:0;left:0;right:0;height:118px;z-index:4;pointer-events:none;transition:opacity .6s ease .3s;filter:drop-shadow(0 10px 12px rgba(46,32,4,.45))}
 .valance svg{width:100%;height:100%}
 #curtainStage.open .valance,#curtainStage.open .rod{opacity:0}
-#curtainStage.open .curtain.left{transform:translateX(-103%)}
-#curtainStage.open .curtain.right{transform:translateX(103%)}
-#curtainStage.gone{pointer-events:none;visibility:hidden;transition:visibility 0s 1.3s}
+/* Open curtains do NOT leave the screen: each one gathers at its edge
+   like a pulled drape, still covering ~18% of the screen width on its
+   side (curtain is 50.6% wide; sliding 65% of its own width off leaves
+   35% of it — about 18% of the screen — bunched at the edge), with the
+   invitation showing in the middle. The stage itself stays in place
+   (pointer-events off, above) so the gathered curtains never vanish. */
+#curtainStage.open .curtain.left{transform:translateX(-65%)}
+#curtainStage.open .curtain.right{transform:translateX(65%)}
 .curtain-center{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s ease}
 #curtainStage.open .curtain-center{opacity:0}
 .curtain-invited{font-family:var(--script);font-size:clamp(52px,13vw,84px);line-height:1.25;color:#4a3208;margin:0;text-shadow:0 1px 0 rgba(255,248,220,.7),0 3px 18px rgba(120,90,30,.35)}
@@ -107,11 +112,11 @@ h2.sec-title{font-family:var(--disp);font-weight:400;font-size:clamp(26px,6vw,34
 .dove{position:absolute;top:8px;width:104px;opacity:0;filter:drop-shadow(0 0 10px rgba(220,235,255,.55))}
 .dove svg path,.dove svg circle{fill:#eaf2ff;stroke:#bcd2f5;stroke-width:1}
 .dove.left{left:2%}.dove.right{right:2%;transform:scaleX(-1)}
-body.opened .dove.left{animation:doveInL 1.15s cubic-bezier(.3,.6,.3,1) forwards .05s,doveFloatL 3.6s ease-in-out 1.3s infinite}
-body.opened .dove.right{animation:doveInR 1.15s cubic-bezier(.3,.6,.3,1) forwards .18s,doveFloatR 3.6s ease-in-out 1.45s infinite}
-/* Doves fly in from off-screen sides as the curtains part: a gentle
-   arcing flight with a soft wing-flap tilt, settling into place in
-   ~1.15s, then a barely-there idle float so they feel alive. */
+body.opened .dove.left{animation:doveInL 2s cubic-bezier(.3,.6,.3,1) forwards .05s,doveFloatL 3.6s ease-in-out 2.15s infinite}
+body.opened .dove.right{animation:doveInR 2s cubic-bezier(.3,.6,.3,1) forwards .2s,doveFloatR 3.6s ease-in-out 2.3s infinite}
+/* Doves fly in from off-screen sides as the curtains part: a slow,
+   graceful arcing flight with a soft wing-flap tilt, settling into
+   place in ~2s, then a barely-there idle float so they feel alive. */
 @keyframes doveInL{
   0%{opacity:0;transform:translate(-62vw,-34px) rotate(-7deg) scale(.82)}
   18%{opacity:1}
@@ -140,13 +145,14 @@ body.opened .sparkle{animation:spark 1.8s ease-in-out infinite}
 .names .ch{display:inline-block;opacity:0;transform:translateY(14px)}
 body.opened .names .ch{opacity:1;transform:none}
 /* Names fade in one after the other on open: the groom's name first,
-   then the bride's — a soft rise-and-fade each. The rest of the hero
+   then the bride's — each a long, soft ~2s fade with gentle easing and
+   a slight rise from below, no sudden appearance. The rest of the hero
    (Bismillah, date, venue) is visible immediately; only the names
    follow this sequence. */
 .names .word{opacity:0}
-body.opened .names .nm-groom{animation:nameFade .9s ease forwards .15s}
-body.opened .names .nm-bride{animation:nameFade .9s ease forwards 1s}
-@keyframes nameFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+body.opened .names .nm-groom{animation:nameFade 2s cubic-bezier(.22,.61,.21,1) forwards .2s}
+body.opened .names .nm-bride{animation:nameFade 2s cubic-bezier(.22,.61,.21,1) forwards 1.7s}
+@keyframes nameFade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 .hero-date{font-family:var(--disp);letter-spacing:.22em;font-size:clamp(14px,3.6vw,17px);color:var(--ink);margin:16px 0 0;text-transform:uppercase}
 .hero-venue{color:var(--ink-dim);font-size:18px;font-style:italic;margin:6px 0 0}
 
@@ -449,11 +455,11 @@ body.opened .music-btn{display:flex}
     startMusic();
     /* No delay at all: the invitation (Bismillah, names, date, venue)
        is live the instant of the tap, so it is already fully there as
-       the curtains part (1.2s). The stage is removed once the curtains
-       have fully settled open. */
+       the curtains part (1.2s). The stage is NOT removed afterwards:
+       the curtains stay gathered at both edges of the screen, and the
+       stage simply stops intercepting taps (pointer-events:none). */
     document.body.classList.add('opened');
     document.body.classList.remove('locked');
-    setTimeout(function(){ stage.classList.add('gone'); },1300);
   }
   document.getElementById('curtainBtn').addEventListener('click',partCurtains);
   stage.addEventListener('click',partCurtains);
@@ -499,9 +505,15 @@ body.opened .music-btn{display:flex}
   /* ---------- Background music (hidden YouTube player) ----------
      The user's chosen track ("No Copyright Music, Relaxing Background
      Music", video uhFZ-gbz5Q8) plays from a hidden YouTube embed —
-     no download. It starts on the "Tap to open" tap, loops, and stays
-     at a very low volume, alongside the faint curtain swish above. */
-  var ytPlayer=null, ytReady=false, musicWanted=false, musicMuted=false;
+     no download. It loops at a very low volume, alongside the faint
+     curtain swish above.
+     PRELOAD: as soon as the player is ready (page load, long before
+     any tap) it is muted and started briefly so the track buffers;
+     the moment it actually begins playing it is paused and rewound
+     to 0. The "Tap to open" tap then only has to unmute + play an
+     already-buffered player, so the music starts instantly with the
+     curtains instead of loading after they open. */
+  var ytPlayer=null, ytReady=false, musicWanted=false, musicMuted=false, ytPreloaded=false;
   var ytTag=document.createElement('script');
   ytTag.src='https://www.youtube.com/iframe_api';
   document.head.appendChild(ytTag);
@@ -509,16 +521,30 @@ body.opened .music-btn{display:flex}
     ytPlayer=new YT.Player('ytPlayer',{
       videoId:'uhFZ-gbz5Q8',
       playerVars:{autoplay:0,loop:1,playlist:'uhFZ-gbz5Q8',controls:0,disablekb:1,modestbranding:1,playsinline:1,rel:0},
-      events:{onReady:function(){
-        ytReady=true;
-        ytPlayer.setVolume(12);
-        if(musicWanted){ ytPlayer.playVideo(); }
-      }}
+      events:{
+        onReady:function(){
+          ytReady=true;
+          ytPlayer.setVolume(12);
+          if(musicWanted){ ytPlayer.unMute(); ytPlayer.setVolume(12); ytPlayer.playVideo(); }
+          else { ytPlayer.mute(); ytPlayer.playVideo(); /* silent pre-buffer */ }
+        },
+        onStateChange:function(e){
+          if(ytPreloaded||musicWanted) return;
+          if(e.data===YT.PlayerState.PLAYING){
+            /* Buffering has begun: park the player at the start,
+               paused and ready, so the tap plays it instantly. */
+            ytPreloaded=true;
+            ytPlayer.pauseVideo();
+            ytPlayer.seekTo(0,true);
+          }
+        }
+      }
     });
   };
   function startMusic(){
     musicWanted=true;
     if(ytReady&&ytPlayer&&ytPlayer.playVideo){
+      ytPlayer.unMute();
       ytPlayer.setVolume(12);
       ytPlayer.playVideo();
     }
