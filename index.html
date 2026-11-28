@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Reception Invitation</title>
+<meta name="description" content="You are invited. Tap to open the invitation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://magenta-paletas-04a5e7.netlify.app">
+<meta property="og:title" content="Reception Invitation">
+<meta property="og:description" content="You are invited. Tap to open the invitation.">
+<meta property="og:image" content="https://magenta-paletas-04a5e7.netlify.app/assets/reception-cover.jpg">
+<meta property="og:image:secure_url" content="https://magenta-paletas-04a5e7.netlify.app/assets/reception-cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rao Ahsan &amp; Nashra — The Walima Reception, Sunday 10 January 2027">
+<link rel="image_src" href="https://magenta-paletas-04a5e7.netlify.app/assets/reception-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reception Invitation">
+<meta name="twitter:description" content="You are invited. Tap to open the invitation.">
+<meta name="twitter:image" content="https://magenta-paletas-04a5e7.netlify.app/assets/reception-cover.jpg">
+<meta name="twitter:image:alt" content="Rao Ahsan &amp; Nashra — The Walima Reception, Sunday 10 January 2027">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Pinyon+Script&family=Alex+Brush&family=Italianno&family=Marcellus&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0a08; --bg2:#14110b; --panel:#171410; --panel2:#1e1a13;
+  --gold:#c9a24b; --gold-light:#ecd28a; --gold-pale:#f5e7bd; --gold-deep:#8a6d2b;
+  --ink:#f3ead3; --ink-dim:#cbbd97; --ink-faint:#9c8f6e;
+  --line:rgba(201,162,75,.35);
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --script:"Pinyon Script","Great Vibes",cursive;
+  --disp:"Cinzel","Marcellus",serif;
+  --sans:"Jost",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);overflow-x:hidden}
+body.locked{overflow:hidden}
+::selection{background:var(--gold);color:#1a1405}
+button,a{min-height:44px}
+img,svg{display:block;max-width:100%}
+
+/* ---------- SAMPLE ribbon ---------- */
+.sample-ribbon{position:fixed;top:18px;right:-52px;z-index:200;background:#b91c1c;color:#fff;font-family:var(--sans);font-weight:600;letter-spacing:.35em;font-size:11px;padding:7px 60px;transform:rotate(38deg);box-shadow:0 4px 18px rgba(0,0,0,.5);pointer-events:none;text-indent:.35em}
+.sample-chip{display:inline-block;font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.3em;text-indent:.3em;color:#ffb4b4;border:1px solid rgba(255,120,120,.5);border-radius:999px;padding:5px 12px;background:rgba(185,28,28,.18)}
+
+/* ---------- Curtains (entry screen) ---------- */
+#curtainStage{position:fixed;inset:0;z-index:100;overflow:hidden}
+.curtain{position:absolute;top:0;bottom:0;width:50.6%;z-index:2;transition:transform 2.4s cubic-bezier(.22,.75,.25,1);will-change:transform;background:repeating-linear-gradient(90deg,rgba(216,185,115,.94) 0 10px,rgba(239,219,166,.9) 10px 22px,rgba(228,202,143,.94) 22px 34px,rgba(245,231,188,.88) 34px 46px,rgba(206,175,105,.94) 46px 58px)}
+.curtain::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 30%,transparent 72%,rgba(160,120,50,.18))}
+.curtain.left{left:0;box-shadow:inset -30px 0 44px -18px rgba(122,90,28,.45)}
+.curtain.right{right:0;box-shadow:inset 30px 0 44px -18px rgba(122,90,28,.45)}
+#curtainStage.open .curtain.left{transform:translateX(-103%)}
+#curtainStage.open .curtain.right{transform:translateX(103%)}
+#curtainStage.gone{pointer-events:none;visibility:hidden;transition:visibility 0s 2.5s}
+.curtain-center{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s ease}
+#curtainStage.open .curtain-center{opacity:0}
+.curtain-invited{font-family:var(--script);font-size:clamp(52px,13vw,84px);line-height:1.25;color:#4a3208;margin:0;text-shadow:0 1px 0 rgba(255,248,220,.7),0 3px 18px rgba(120,90,30,.35)}
+.curtain-rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto 0;width:200px}
+.curtain-rule::before,.curtain-rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#8a6d2b,transparent)}
+.curtain-rule span{color:#8a6d2b;font-size:11px}
+.curtain-tap{margin-top:20px;background:none;border:none;cursor:pointer;font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.38em;text-indent:.38em;text-transform:uppercase;color:#5a4315;padding:14px 20px;animation:tapPulse 2.6s ease-in-out infinite}
+@keyframes tapPulse{0%,100%{opacity:.6}50%{opacity:1}}
+
+/* ---------- Layout ---------- */
+main{max-width:760px;margin:0 auto;padding:0 20px;position:relative}
+main::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 90% 480px at 50% -60px,rgba(201,162,75,.13),transparent 70%)}
+section{padding:28px 0;text-align:center;position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always}
+.eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
+h2.sec-title{font-family:var(--disp);font-weight:400;font-size:clamp(26px,6vw,34px);letter-spacing:.06em;color:var(--gold-pale);margin:0 0 10px}
+.awaiting{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--ink-dim);margin:0 0 8px;letter-spacing:.02em}
+.divider{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px auto 26px;max-width:340px}
+.divider::before,.divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.divider span{color:var(--gold);font-size:13px}
+.frame{border:1px solid var(--line);outline:1px solid rgba(201,162,75,.14);outline-offset:6px;background:linear-gradient(180deg,var(--panel2),var(--panel));padding:38px 28px;border-radius:4px;position:relative}
+.corner{position:absolute;width:22px;height:22px;border-color:var(--gold);border-style:solid;opacity:.9}
+.corner.tl{top:8px;left:8px;border-width:2px 0 0 2px}.corner.tr{top:8px;right:8px;border-width:2px 2px 0 0}
+.corner.bl{bottom:8px;left:8px;border-width:0 0 2px 2px}.corner.br{bottom:8px;right:8px;border-width:0 2px 2px 0}
+
+/* hero */
+.hero{padding-top:28px}
+.hero .bismillah{font-family:"Amiri",serif;font-size:clamp(26px,6.5vw,34px);color:var(--gold-pale);margin:0}
+.hero .bismillah-tr{font-style:italic;color:var(--ink-faint);font-size:16px;margin:6px 0 0}
+.dove-stage{position:relative;height:120px;margin:18px auto 0;max-width:520px}
+.dove{position:absolute;top:8px;width:104px;opacity:0;filter:drop-shadow(0 0 10px rgba(220,235,255,.55))}
+.dove svg path,.dove svg circle{fill:#eaf2ff;stroke:#bcd2f5;stroke-width:1}
+.dove.left{left:2%}.dove.right{right:2%;transform:scaleX(-1)}
+body.opened .dove.left{animation:doveInL .9s ease forwards .05s}
+body.opened .dove.right{animation:doveInR .9s ease forwards .05s}
+@keyframes doveInL{0%{opacity:0;transform:translate(-46px,26px)}60%{opacity:1}100%{opacity:1;transform:translate(0,0)}}
+@keyframes doveInR{0%{opacity:0;transform:scaleX(-1) translate(-46px,26px)}60%{opacity:1}100%{opacity:1;transform:scaleX(-1) translate(0,0)}}
+.sparkle{position:absolute;width:5px;height:5px;border-radius:50%;background:#dceaff;box-shadow:0 0 10px 2px rgba(190,215,255,.8);opacity:0}
+body.opened .sparkle{animation:spark 1.8s ease-in-out infinite}
+@keyframes spark{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.25)}}
+.hero .walima-word{font-family:var(--sans);letter-spacing:.55em;text-indent:.55em;font-size:12px;color:var(--gold);text-transform:uppercase;margin:6px 0 0}
+.names{font-family:var(--script);font-size:clamp(58px,15vw,102px);line-height:1.3;color:var(--gold-pale);margin:10px 0 0;text-shadow:0 2px 26px rgba(201,162,75,.35)}
+.names .amp{display:block;font-size:.45em;color:var(--gold);margin:-6px 0}
+.names .word{display:inline-block;white-space:nowrap}
+.names .ch{display:inline-block;opacity:0;transform:translateY(14px)}
+body.opened .names .ch{animation:writeIn .32s ease forwards}
+@keyframes writeIn{to{opacity:1;transform:translateY(0)}}
+.hero-date{font-family:var(--disp);letter-spacing:.22em;font-size:clamp(14px,3.6vw,17px);color:var(--ink);margin:16px 0 0;text-transform:uppercase}
+.hero-venue{color:var(--ink-dim);font-size:18px;font-style:italic;margin:6px 0 0}
+
+/* letter */
+.letter{text-align:left;font-size:19px;line-height:1.75;color:var(--ink)}
+.letter p{margin:0 0 16px}
+.letter .dear{font-family:var(--script);font-size:32px;color:var(--gold-pale);line-height:1.2}
+.letter .sign{font-family:var(--script);font-size:30px;color:var(--gold-pale)}
+.families{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.family{border:1px solid var(--line);border-radius:4px;padding:20px 14px;text-align:center;background:rgba(0,0,0,.22)}
+.family h3{font-family:var(--sans);font-size:10px;letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;color:var(--gold);margin:0 0 10px;font-weight:500}
+.family p{margin:0;font-size:18px;line-height:1.5}
+.family .role{color:var(--ink-faint);font-style:italic;font-size:15px}
+@media(max-width:520px){.families{grid-template-columns:1fr}}
+
+/* scratch */
+.scratch-wrap{max-width:440px;margin:0 auto}
+.scratch-box{position:relative;height:230px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.scratch-under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:radial-gradient(circle at 50% 35%,#2b2110,#171208 75%);padding:16px}
+.scratch-under .d1{font-family:var(--sans);letter-spacing:.34em;text-indent:.34em;font-size:11px;color:var(--gold);text-transform:uppercase}
+.scratch-under .d2{font-family:var(--disp);font-size:clamp(26px,7vw,36px);color:var(--gold-pale);letter-spacing:.04em;line-height:1.2}
+.scratch-under .d3{font-size:19px;color:var(--ink);font-style:italic}
+#scratchCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.scratch-hint{font-style:italic;color:var(--ink-faint);font-size:16px;margin:14px 0 0}
+.scratch-done{color:var(--gold-light);font-family:var(--sans);font-size:12px;letter-spacing:.25em;text-transform:uppercase;margin:14px 0 0;display:none}
+
+/* details */
+.detail-rows{display:grid;gap:0;text-align:left;max-width:480px;margin:0 auto}
+.drow{display:flex;gap:16px;padding:16px 6px;border-bottom:1px solid rgba(201,162,75,.16);align-items:baseline}
+.drow:last-child{border-bottom:none}
+.drow .k{font-family:var(--sans);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);width:96px;flex:none;padding-top:4px}
+.drow .v{font-size:20px;line-height:1.45}
+.drow .v small{display:block;color:var(--ink-faint);font-size:15.5px;font-style:italic}
+.time-line{display:flex;align-items:center;gap:12px}
+.time-line+.time-line{margin-top:12px}
+.time-line svg{width:36px;height:27px;flex:none;color:var(--gold)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:13px 22px;border-radius:999px;border:1px solid var(--gold);color:#171106;background:linear-gradient(180deg,var(--gold-light),var(--gold));cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;box-shadow:0 6px 20px rgba(201,162,75,.22)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(201,162,75,.32)}
+.btn.ghost{background:transparent;color:var(--gold-light)}
+.btn svg{width:17px;height:17px;flex:none}
+
+/* countdown */
+.count{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.cell{min-width:76px;padding:16px 8px 12px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(180deg,var(--panel2),var(--panel))}
+.cell b{display:block;font-family:var(--disp);font-weight:400;font-size:34px;color:var(--gold-pale);line-height:1;font-variant-numeric:tabular-nums}
+.cell span{display:block;font-family:var(--sans);font-size:10px;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;color:var(--ink-faint);margin-top:8px}
+
+/* rsvp */
+.rsvp-note{font-size:18.5px;line-height:1.65;color:var(--ink-dim);max-width:480px;margin:0 auto}
+.btn.whatsapp{background:linear-gradient(180deg,#3dd970,#1fae53);border-color:#2bd066;color:#06280f;box-shadow:0 6px 20px rgba(37,211,102,.25)}
+footer{padding:44px 0 0;text-align:center;color:var(--ink-faint)}
+footer .fin{font-family:var(--script);font-size:34px;color:var(--gold-pale);margin:0 0 6px}
+footer p{margin:0;font-size:15px;font-style:italic}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+/* tiny scroll-down cue at the bottom of each section */
+.scroll-cue{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:18px;height:18px;color:var(--gold);opacity:.5;pointer-events:none;animation:cueBob 2.4s ease-in-out infinite}
+.scroll-cue svg{width:100%;height:100%}
+@keyframes cueBob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(4px)}}
+/* Compact type on short phone screens so each section fits one screen */
+@media(max-width:560px){
+  .frame{padding:24px 18px}
+  .letter{font-size:16.5px;line-height:1.6}
+  .letter p{margin-bottom:12px}
+  .letter .dear{font-size:27px}
+  .letter .sign{font-size:25px}
+  .families{gap:12px;margin-top:18px}
+  .family{padding:14px 10px}
+  .family p{font-size:16px}
+  .dove-stage{height:96px;margin-top:10px}
+  .dove{width:84px}
+  .drow{padding:12px 4px}
+  .drow .v{font-size:18px}
+  .scratch-box{height:200px}
+  .cell{min-width:66px;padding:12px 6px 10px}
+  .cell b{font-size:28px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- ======== SHEER CURTAINS (first screen — the only entry screen) ======== -->
+<div id="curtainStage" role="dialog" aria-label="You are invited — tap to open">
+  <div class="curtain left"></div>
+  <div class="curtain right"></div>
+  <div class="curtain-center">
+    <p class="curtain-invited">You are invited</p>
+    <div class="curtain-rule"><span>◆</span></div>
+    <button class="curtain-tap" id="curtainBtn" aria-label="Tap to open the invitation">Tap to open the invitation</button>
+  </div>
+</div>
+
+<main>
+  <!-- ======== HERO / DOVES ======== -->
+  <section class="hero">
+    <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <p class="bismillah-tr">In the name of Allah, the Most Gracious, the Most Merciful</p>
+
+    <div class="dove-stage" aria-hidden="true">
+      <div class="dove left"><svg viewBox="0 0 120 90"><path d="M14 62 C30 30 58 14 96 10 C84 20 78 28 76 38 C92 30 104 30 112 34 C100 40 92 48 88 58 C74 76 44 82 24 74 C16 70 12 67 14 62 Z"/><path d="M30 66 C18 74 8 76 2 74 C10 68 14 62 16 54 C20 60 24 63 30 66 Z"/><circle cx="86" cy="26" r="3.2" fill="#33507e" stroke="none"/><path d="M92 24 L104 27 L92 31 Z" fill="#e8b64c" stroke="none"/></svg></div>
+      <div class="dove right"><svg viewBox="0 0 120 90"><path d="M14 62 C30 30 58 14 96 10 C84 20 78 28 76 38 C92 30 104 30 112 34 C100 40 92 48 88 58 C74 76 44 82 24 74 C16 70 12 67 14 62 Z"/><path d="M30 66 C18 74 8 76 2 74 C10 68 14 62 16 54 C20 60 24 63 30 66 Z"/><circle cx="86" cy="26" r="3.2" fill="#33507e" stroke="none"/><path d="M92 24 L104 27 L92 31 Z" fill="#e8b64c" stroke="none"/></svg></div>
+      <span class="sparkle" style="left:38%;top:16px;animation-delay:.4s"></span>
+      <span class="sparkle" style="left:50%;top:44px;animation-delay:1s"></span>
+      <span class="sparkle" style="left:60%;top:12px;animation-delay:1.5s"></span>
+      <span class="sparkle" style="left:46%;top:74px;animation-delay:.8s"></span>
+    </div>
+
+    <p class="walima-word">The Walima Of</p>
+    <h1 class="names" id="namesLine" aria-label="Rao Ahsan and Nashra"></h1>
+    <p class="hero-date">Sunday &nbsp;•&nbsp; 10 January 2027 &nbsp;•&nbsp; <span style="white-space:nowrap">8:00&nbsp;PM</span></p>
+    <p class="hero-venue">Global Marque, near Maryam Road, Nawabshah</p>
+    <span class="scroll-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span>
+  </section>
+
+  <!-- ======== LETTER ======== -->
+  <section class="reveal">
+    <p class="eyebrow">A Personal Note</p>
+    <h2 class="sec-title">With Joy &amp; Gratitude</h2>
+    <div class="divider"><span>◆</span></div>
+    <div class="frame">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="letter">
+        <p class="dear">Dear Family &amp; Friends,</p>
+        <p>With the blessings of Allah Almighty and the love of our families, we are delighted to invite you to celebrate the Walima of our beloved son and daughter. Two hearts, two families — becoming one.</p>
+        <p>Your presence and your prayers are the most precious gift of all. Please join us for an evening of dinner, joy and celebration as we begin this beautiful new chapter together.</p>
+        <p style="margin-bottom:2px">With love and warm regards,</p>
+        <p class="sign">The Rajput families</p>
+      </div>
+      <div class="families">
+        <div class="family">
+          <h3>Groom's Family</h3>
+          <p>Mr. &amp; Mrs. Rao Muhammad Aslam Rajput</p>
+          <p class="role">Parents of the Groom</p>
+          <p style="margin-top:8px">Rao Ahsan</p>
+        </div>
+        <div class="family">
+          <h3>Bride's Family</h3>
+          <p>Mr. &amp; Mrs. Rao Babar Hameed</p>
+          <p class="role">Parents of the Bride</p>
+          <p style="margin-top:8px">Nashra</p>
+        </div>
+      </div>
+    </div>
+    <span class="scroll-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span>
+  </section>
+
+  <!-- ======== SCRATCH ======== -->
+  <section class="reveal">
+    <p class="eyebrow">Save The Date</p>
+    <h2 class="sec-title">Scratch to Reveal</h2>
+    <div class="divider"><span>◆</span></div>
+    <div class="scratch-wrap">
+      <div class="scratch-box">
+        <div class="scratch-under">
+          <p class="d1" style="margin:0">The Walima Day</p>
+          <p class="d2" style="margin:0">Sunday<br>10 January 2027</p>
+          <p class="d3" style="margin:0">Gathering <span style="white-space:nowrap">8:00&nbsp;PM</span> &nbsp;•&nbsp; Dinner <span style="white-space:nowrap">9:00&nbsp;PM</span></p>
+        </div>
+        <canvas id="scratchCanvas" aria-label="Scratch card: scratch the gold layer to reveal the date"></canvas>
+      </div>
+      <p class="scratch-hint" id="scratchHint">Scratch the gold with your finger or mouse…</p>
+      <p class="scratch-done" id="scratchDone">✦ Date Revealed — Save It Below ✦</p>
+    </div>
+    <span class="scroll-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span>
+  </section>
+
+  <!-- ======== DETAILS ======== -->
+  <section class="reveal">
+    <p class="eyebrow">Walima Details</p>
+    <h2 class="sec-title">When &amp; Where</h2>
+    <div class="divider"><span>◆</span></div>
+    <div class="frame">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div class="detail-rows">
+        <div class="drow"><div class="k">Event</div><div class="v">Walima Reception &amp; Dinner<small>Hosted by Mr. &amp; Mrs. Rao Muhammad Aslam Rajput</small></div></div>
+        <div class="drow"><div class="k">Date</div><div class="v">Sunday, 10 January 2027</div></div>
+        <div class="drow"><div class="k">Time</div><div class="v">
+          <span class="time-line"><svg viewBox="0 0 48 36" fill="currentColor" aria-hidden="true"><circle cx="24" cy="8" r="4"/><circle cx="9.5" cy="10.5" r="3.2"/><circle cx="38.5" cy="10.5" r="3.2"/><path d="M16.5 21v-2.2c0-3 3.4-4.8 7.5-4.8s7.5 1.8 7.5 4.8V21z"/><path d="M3.5 21v-1.8c0-2.6 2.7-4.2 6-4.2s6 1.6 6 4.2V21z"/><path d="M32.5 21v-1.8c0-2.6 2.7-4.2 6-4.2s6 1.6 6 4.2V21z"/><rect x="4" y="21" width="40" height="3" rx="1.5"/><rect x="8" y="24" width="2.6" height="7"/><rect x="37.4" y="24" width="2.6" height="7"/></svg>Gathering&nbsp; <span style="white-space:nowrap">8:00&nbsp;PM</span></span>
+          <span class="time-line"><svg viewBox="0 0 48 36" fill="currentColor" aria-hidden="true"><rect x="4.4" y="3" width="1.5" height="7"/><rect x="6.7" y="3" width="1.5" height="7"/><rect x="9" y="3" width="1.5" height="7"/><rect x="4.4" y="9" width="6.1" height="2.6"/><rect x="6.6" y="11.6" width="1.7" height="16.4" rx=".85"/><circle cx="24" cy="18" r="10.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="18" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="41" cy="8.5" rx="3.4" ry="5.2"/><rect x="40.15" y="13" width="1.7" height="15" rx=".85"/></svg>Dinner&nbsp; <span style="white-space:nowrap">9:00&nbsp;PM</span></span>
+        </div></div>
+        <div class="drow"><div class="k">Venue</div><div class="v">Global Marque<small>Near Maryam Road, Nawabshah</small></div></div>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Global+Marque+Maryam+Road+Nawabshah" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          Open in Google Maps
+        </a>
+        <a class="btn ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Walima%20of%20Rao%20Ahsan%20%26%20Nashra&amp;dates=20270110T150000Z/20270110T190000Z&amp;details=Walima%20reception%20and%20dinner%20for%20Rao%20Ahsan%20%26%20Nashra.%20Gathering%208%20PM%2C%20dinner%209%20PM.&amp;location=Global%20Marque%2C%20near%20Maryam%20Road%2C%20Nawabshah" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
+          Add to Calendar
+        </a>
+      </div>
+    </div>
+    <span class="scroll-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span>
+  </section>
+
+  <!-- ======== COUNTDOWN ======== -->
+  <section class="reveal">
+    <p class="eyebrow">Counting Down</p>
+    <h2 class="sec-title">Until We Say Walima Mubarak</h2>
+    <div class="divider"><span>◆</span></div>
+    <div class="count" id="countdown" role="timer" aria-label="Countdown to the Walima">
+      <div class="cell"><b id="cd-d">–</b><span>Days</span></div>
+      <div class="cell"><b id="cd-h">–</b><span>Hours</span></div>
+      <div class="cell"><b id="cd-m">–</b><span>Minutes</span></div>
+      <div class="cell"><b id="cd-s">–</b><span>Seconds</span></div>
+    </div>
+    <span class="scroll-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></span>
+  </section>
+
+  <!-- ======== RSVP ======== -->
+  <section class="reveal">
+    <p class="awaiting">Awaiting to welcome:</p>
+    <h2 class="sec-title">All family members relatives &amp; friends</h2>
+    <div class="divider"><span>◆</span></div>
+    <div class="btn-row">
+      <a class="btn whatsapp" href="https://wa.me/923023239773?text=Assalam-o-Alaikum!%20I%20am%20delighted%20to%20confirm%20my%20attendance%20at%20the%20Walima%20of%20Rao%20Ahsan%20%26%20Nashra%20on%20Sunday%2C%2010%20January%202027%20at%20Global%20Marque%2C%20Nawabshah." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+        RSVP on WhatsApp
+      </a>
+    </div>
+    <p style="color:var(--ink-faint);font-style:italic;font-size:15px;margin-top:16px">Call: 0302-3239773</p>
+    <footer>
+      <p class="fin">Ahsan &amp; Nashra</p>
+      <p>10 . 01 . 2027 — Global Marque, Nawabshah</p>
+    </footer>
+  </section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  /* Names written letter by letter */
+  var namesEl = document.getElementById('namesLine');
+  var parts = [{t:'Rao Ahsan'},{amp:true},{t:'Nashra'}];
+  var delay = 90;
+  parts.forEach(function(p){
+    if(p.amp){
+      var a=document.createElement('span'); a.className='amp'; a.textContent='&';
+      a.style.display='block'; namesEl.appendChild(a); return;
+    }
+    p.t.split(' ').forEach(function(word,wi,arr){
+      var w=document.createElement('span'); w.className='word';
+      word.split('').forEach(function(c){
+        var s=document.createElement('span'); s.className='ch';
+        s.textContent=c;
+        s.style.animationDelay = delay+'ms'; delay += 26;
+        w.appendChild(s);
+      });
+      namesEl.appendChild(w);
+      if(wi<arr.length-1){ var sp=document.createElement('span'); sp.textContent='\u00A0'; namesEl.appendChild(sp); delay += 26; }
+    });
+    var br=document.createElement('span'); br.style.display='block'; br.style.height='0'; namesEl.appendChild(br);
+  });
+
+  /* Curtains: the only entry screen — tap parts them and opens
+     the main invitation directly (no intermediate cover card). */
+  var stage=document.getElementById('curtainStage');
+  function partCurtains(){
+    if(stage.classList.contains('open')) return;
+    stage.classList.add('open');
+    /* Curtains part slowly (2.4s) — the invitation behind them is
+       revealed partway through the parting, and the stage is removed
+       only once the curtains have fully settled open. */
+    setTimeout(function(){
+      document.body.classList.add('opened');
+      document.body.classList.remove('locked');
+    },1100);
+    setTimeout(function(){ stage.classList.add('gone'); },2500);
+  }
+  document.getElementById('curtainBtn').addEventListener('click',partCurtains);
+  stage.addEventListener('click',partCurtains);
+
+  /* Reveal on scroll */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* Section-by-section scrolling is handled in CSS: mandatory scroll
+     snap with scroll-snap-stop:always on each section, so one scroll
+     glides smoothly to exactly the next section and stops there. */
+
+  /* Scratch card */
+  var canvas=document.getElementById('scratchCanvas'), ctx=canvas.getContext('2d');
+  function paintGold(){
+    var r=canvas.parentElement.getBoundingClientRect();
+    canvas.width=Math.round(r.width); canvas.height=Math.round(r.height);
+    var g=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+    g.addColorStop(0,'#a37f27'); g.addColorStop(.35,'#e6c86e'); g.addColorStop(.55,'#b8912f'); g.addColorStop(.8,'#ecd28a'); g.addColorStop(1,'#96742a');
+    ctx.globalCompositeOperation='source-over';
+    ctx.fillStyle=g; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='rgba(90,64,10,.28)';
+    for(var i=0;i<260;i++){ ctx.fillRect(Math.random()*canvas.width, Math.random()*canvas.height, 2, 2); }
+    ctx.fillStyle='#4a3608';
+    ctx.textAlign='center';
+    ctx.font='600 13px Jost, sans-serif';
+    ctx.fillText('S C R A T C H   H E R E', canvas.width/2, canvas.height/2 - 8);
+    ctx.font='italic 17px "Cormorant Garamond", serif';
+    ctx.fillStyle='rgba(74,54,8,.85)';
+    ctx.fillText('Reveal the date beneath the gold', canvas.width/2, canvas.height/2 + 20);
+  }
+  paintGold();
+  var drawing=false, last=null, revealed=false;
+  function pos(e){ var r=canvas.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
+  function scratchTo(p){
+    ctx.globalCompositeOperation='destination-out';
+    ctx.lineWidth=260; ctx.lineCap='round'; ctx.lineJoin='round';
+    ctx.beginPath();
+    if(last){ ctx.moveTo(last.x,last.y); } else { ctx.moveTo(p.x,p.y); }
+    ctx.lineTo(p.x,p.y); ctx.stroke();
+    ctx.beginPath(); ctx.arc(p.x,p.y,130,0,Math.PI*2); ctx.fill();
+    last=p;
+  }
+  function checkReveal(){
+    if(revealed) return;
+    try{
+      var d=ctx.getImageData(0,0,canvas.width,canvas.height).data, clear=0, total=0;
+      for(var i=3;i<d.length;i+=160){ total++; if(d[i]===0) clear++; }
+      if(total && clear/total > .04){
+        revealed=true;
+        canvas.style.transition='opacity .8s ease'; canvas.style.opacity='0';
+        setTimeout(function(){ canvas.style.display='none'; },850);
+        document.getElementById('scratchHint').style.display='none';
+        document.getElementById('scratchDone').style.display='block';
+      }
+    }catch(e){}
+  }
+  canvas.addEventListener('pointerdown',function(e){ drawing=true; last=null; canvas.setPointerCapture(e.pointerId); scratchTo(pos(e)); });
+  var moveCount=0;
+  canvas.addEventListener('pointermove',function(e){ if(drawing){ scratchTo(pos(e)); if(++moveCount%3===0) checkReveal(); } });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+    canvas.addEventListener(ev,function(){ if(drawing){ drawing=false; last=null; checkReveal(); } });
+  });
+
+  /* Countdown — Sun 10 Jan 2027, 8:00 PM PKT (UTC+5) */
+  var target=new Date('2027-01-10T20:00:00+05:00').getTime();
+  var D=document.getElementById('cd-d'),H=document.getElementById('cd-h'),M=document.getElementById('cd-m'),S=document.getElementById('cd-s');
+  function pad(n){ return (n<10?'0':'')+n; }
+  function tick(){
+    var diff=target-Date.now();
+    if(diff<=0){ D.textContent='0'; H.textContent='00'; M.textContent='00'; S.textContent='00'; return; }
+    D.textContent=Math.floor(diff/86400000);
+    H.textContent=pad(Math.floor(diff/3600000)%24);
+    M.textContent=pad(Math.floor(diff/60000)%60);
+    S.textContent=pad(Math.floor(diff/1000)%60);
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
