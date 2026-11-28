@@ -72,14 +72,14 @@ img,svg{display:block;max-width:100%}
 .valance{position:absolute;top:0;left:0;right:0;height:118px;z-index:4;pointer-events:none;transition:opacity .6s ease .3s;filter:drop-shadow(0 10px 12px rgba(46,32,4,.45))}
 .valance svg{width:100%;height:100%}
 #curtainStage.open .valance,#curtainStage.open .rod{opacity:0}
-/* Open curtains do NOT leave the screen: each one gathers at its edge
-   like a pulled drape, still covering ~18% of the screen width on its
-   side (curtain is 50.6% wide; sliding 65% of its own width off leaves
-   35% of it — about 18% of the screen — bunched at the edge), with the
-   invitation showing in the middle. The stage itself stays in place
-   (pointer-events off, above) so the gathered curtains never vanish. */
-#curtainStage.open .curtain.left{transform:translateX(-65%)}
-#curtainStage.open .curtain.right{transform:translateX(65%)}
+/* Open curtains leave the screen completely: each one slides fully
+   off its own side (curtain is 50.6% wide; sliding 102% of its own
+   width moves it entirely past the edge, trim and shadow included),
+   so no part of either curtain ever sits over the invitation and no
+   text — names, date, venue, letter — can be hidden behind a curtain.
+   The stage itself stays in place (pointer-events off, above). */
+#curtainStage.open .curtain.left{transform:translateX(-102%)}
+#curtainStage.open .curtain.right{transform:translateX(102%)}
 .curtain-center{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s ease}
 #curtainStage.open .curtain-center{opacity:0}
 .curtain-invited{font-family:var(--script);font-size:clamp(52px,13vw,84px);line-height:1.25;color:#4a3208;margin:0;text-shadow:0 1px 0 rgba(255,248,220,.7),0 3px 18px rgba(120,90,30,.35)}
@@ -455,9 +455,9 @@ body.opened .music-btn{display:flex}
     startMusic();
     /* No delay at all: the invitation (Bismillah, names, date, venue)
        is live the instant of the tap, so it is already fully there as
-       the curtains part (1.2s). The stage is NOT removed afterwards:
-       the curtains stay gathered at both edges of the screen, and the
-       stage simply stops intercepting taps (pointer-events:none). */
+       the curtains part (1.2s) and slide completely off-screen. The
+       stage is NOT removed afterwards: it simply stops intercepting
+       taps (pointer-events:none). */
     document.body.classList.add('opened');
     document.body.classList.remove('locked');
   }
