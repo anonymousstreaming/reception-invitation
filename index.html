@@ -56,7 +56,7 @@ img,svg{display:block;max-width:100%}
    is visible through the widening gap while the curtains are still
    parting, instead of only after they have fully opened. */
 #curtainStage.open{background:transparent;pointer-events:none}
-.curtain{position:absolute;top:0;bottom:0;width:50.6%;z-index:2;transition:transform 1.2s cubic-bezier(.22,.75,.25,1);will-change:transform;background-color:#f4e8cb;background-image:radial-gradient(ellipse 130% 55% at 50% 40%,rgba(255,252,238,.6),transparent 62%),repeating-linear-gradient(90deg,rgba(178,140,62,.13) 0 2px,transparent 2px 26px),repeating-linear-gradient(90deg,#e7d3a4 0,#f7edd6 13px,#fffaf0 25px,#f2e3c0 39px,#e2cb97 51px,#f7edd6 65px,#fffaf0 77px,#e7d3a4 100px)}
+.curtain{position:absolute;top:0;bottom:0;width:50.6%;z-index:2;transition:transform 1.8s cubic-bezier(.42,0,.58,1);will-change:transform;background-color:#f4e8cb;background-image:radial-gradient(ellipse 130% 55% at 50% 40%,rgba(255,252,238,.6),transparent 62%),repeating-linear-gradient(90deg,rgba(178,140,62,.13) 0 2px,transparent 2px 26px),repeating-linear-gradient(90deg,#e7d3a4 0,#f7edd6 13px,#fffaf0 25px,#f2e3c0 39px,#e2cb97 51px,#f7edd6 65px,#fffaf0 77px,#e7d3a4 100px)}
 .curtain .vines{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 .curtain::before{content:"";position:absolute;top:0;bottom:0;width:10px;z-index:3;background:linear-gradient(90deg,transparent,rgba(255,253,244,.95) 45%,rgba(203,164,84,.45) 78%,transparent);filter:blur(.4px)}
 .curtain.left::before{right:0}
@@ -173,6 +173,34 @@ body.opened .names .nm-groom{animation:nameFade 2.4s cubic-bezier(.25,.6,.25,1) 
 body.opened .names .nm-bride{animation:nameFade 2.4s cubic-bezier(.25,.6,.25,1) forwards .8s}
 @keyframes nameFade{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:translateX(0)}}
 .hero-date{font-family:var(--serif);font-weight:500;letter-spacing:.12em;font-size:clamp(15px,4vw,18px);color:var(--hb);margin:10px 0 0}
+
+/* Alternating section themes: odd sections (1 hero, 3 scratch,
+   5 countdown) wear the hero's golden/cream theme, even sections
+   (2 letter, 4 details, 6 RSVP) keep the black/dark theme. The
+   .theme-cream sections get the same ivory card ground as the hero
+   ::before, with dark bronze text and deeper gold accents so every
+   word and icon stays readable on the light ground. Content is
+   untouched — only the theme changes. */
+section.theme-cream{--cb:#43331a;--cb-dim:#6d5c39;color:var(--cb);isolation:isolate}
+section.theme-cream::before{content:"";position:absolute;inset:6px -14px;z-index:-1;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 26%),radial-gradient(ellipse 90% 46% at 50% 108%,rgba(233,207,158,.75),rgba(233,207,158,0) 70%),linear-gradient(180deg,#fbf5e4 0%,#f7efdb 55%,#f4ead2 100%);box-shadow:0 0 0 1px rgba(165,129,60,.45),0 0 0 5px #171410,0 0 0 6px rgba(201,162,75,.35),0 24px 60px rgba(0,0,0,.5)}
+section.theme-cream .eyebrow{color:#8a6d2b}
+section.theme-cream h2.sec-title{color:var(--cb)}
+section.theme-cream .divider::before,section.theme-cream .divider::after{background:linear-gradient(90deg,transparent,#b28c38,transparent)}
+section.theme-cream .divider span{color:#a5813c}
+section.theme-cream .scroll-cue{color:#a5813c}
+/* scratch card on cream: the revealed panel under the gold foil
+   turns ivory with bronze text (the foil itself stays gold) */
+.theme-cream .scratch-box{border-color:rgba(165,129,60,.55)}
+.theme-cream .scratch-under{background:radial-gradient(circle at 50% 35%,#fffaf0,#f1e2bd 78%)}
+.theme-cream .scratch-under .d1{color:#8a6d2b}
+.theme-cream .scratch-under .d2{color:var(--cb)}
+.theme-cream .scratch-under .d3{color:var(--cb-dim)}
+.theme-cream .scratch-hint{color:var(--cb-dim)}
+.theme-cream .scratch-done{color:#8a6d2b}
+/* countdown cells on cream: ivory tiles, bronze numerals */
+.theme-cream .cell{background:linear-gradient(180deg,#fffaf0,#f4ead2);border-color:rgba(165,129,60,.55)}
+.theme-cream .cell b{color:var(--cb)}
+.theme-cream .cell span{color:var(--cb-dim)}
 
 /* letter */
 .letter{text-align:left;font-size:19px;line-height:1.75;color:var(--ink)}
@@ -406,7 +434,7 @@ body.opened .music-btn{display:flex}
   </section>
 
   <!-- ======== SCRATCH ======== -->
-  <section class="reveal">
+  <section class="reveal theme-cream">
     <p class="eyebrow">Save The Date</p>
     <h2 class="sec-title">Scratch to Reveal</h2>
     <div class="divider"><span>◆</span></div>
@@ -455,7 +483,7 @@ body.opened .music-btn{display:flex}
   </section>
 
   <!-- ======== COUNTDOWN ======== -->
-  <section class="reveal">
+  <section class="reveal theme-cream">
     <p class="eyebrow">Counting Down</p>
     <h2 class="sec-title">Until We Say Walima Mubarak</h2>
     <div class="divider"><span>◆</span></div>
@@ -530,7 +558,7 @@ body.opened .music-btn{display:flex}
     startMusic();
     /* No delay at all: the invitation (Bismillah, names, date, venue)
        is live the instant of the tap, so it is already fully there as
-       the curtains part (1.2s) and slide completely off-screen. The
+       the curtains part (1.8s) and slide completely off-screen. The
        stage is NOT removed afterwards: it simply stops intercepting
        taps (pointer-events:none). */
     document.body.classList.add('opened');
@@ -541,10 +569,10 @@ body.opened .music-btn{display:flex}
 
   /* ---------- Curtain sound: one extremely soft swish ----------
      Just a faint hint of fabric as the curtains part — far quieter
-     than before (peak gain 0.014), matched to the 1.2s opening. */
+     than before (peak gain 0.014), matched to the 1.8s opening. */
   var actx=null;
   function playSwish(){
-    var t=actx.currentTime, dur=1.2;
+    var t=actx.currentTime, dur=1.8;
     var len=Math.floor(actx.sampleRate*dur), buf=actx.createBuffer(1,len,actx.sampleRate), d=buf.getChannelData(0), i;
     for(i=0;i<len;i++){ d[i]=Math.random()*2-1; }
     var src=actx.createBufferSource(); src.buffer=buf;
