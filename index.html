@@ -51,6 +51,11 @@ img,svg{display:block;max-width:100%}
 
 /* ---------- Curtains (entry screen) ---------- */
 #curtainStage{position:fixed;inset:0;z-index:100;overflow:hidden;background:#2a1e05}
+/* The instant the tap lands, the stage's own solid background drops away
+   (no transition — it is gone immediately), so the invitation underneath
+   is visible through the widening gap while the curtains are still
+   parting, instead of only after they have fully opened. */
+#curtainStage.open{background:transparent}
 .curtain{position:absolute;top:0;bottom:0;width:50.6%;z-index:2;transition:transform 1.2s cubic-bezier(.22,.75,.25,1);will-change:transform;background-color:#a37f2e;background-image:linear-gradient(90deg,rgba(60,40,6,.20),transparent 30%,rgba(255,244,200,.10) 55%,rgba(60,40,6,.24)),repeating-linear-gradient(90deg,rgba(70,48,8,.16) 0 3px,transparent 3px 27px),repeating-linear-gradient(90deg,#6e5416 0,#8a6d2b 12px,#b28c38 26px,#dcbc63 40px,#f6e7b2 50px,#dcbc63 60px,#b28c38 74px,#8a6d2b 88px,#6e5416 100px)}
 .curtain::before{content:"";position:absolute;top:0;bottom:0;width:8px;z-index:1;background:repeating-linear-gradient(45deg,#8a6d2b 0 6px,#f2dd9a 6px 12px,#a37f2e 12px 18px);box-shadow:0 0 6px rgba(58,40,6,.35)}
 .curtain.left::before{right:0}
@@ -102,10 +107,29 @@ h2.sec-title{font-family:var(--disp);font-weight:400;font-size:clamp(26px,6vw,34
 .dove{position:absolute;top:8px;width:104px;opacity:0;filter:drop-shadow(0 0 10px rgba(220,235,255,.55))}
 .dove svg path,.dove svg circle{fill:#eaf2ff;stroke:#bcd2f5;stroke-width:1}
 .dove.left{left:2%}.dove.right{right:2%;transform:scaleX(-1)}
-body.opened .dove.left{animation:doveInL .9s ease forwards .05s}
-body.opened .dove.right{animation:doveInR .9s ease forwards .05s}
-@keyframes doveInL{0%{opacity:0;transform:translate(-46px,26px)}60%{opacity:1}100%{opacity:1;transform:translate(0,0)}}
-@keyframes doveInR{0%{opacity:0;transform:scaleX(-1) translate(-46px,26px)}60%{opacity:1}100%{opacity:1;transform:scaleX(-1) translate(0,0)}}
+body.opened .dove.left{animation:doveInL 1.15s cubic-bezier(.3,.6,.3,1) forwards .05s,doveFloatL 3.6s ease-in-out 1.3s infinite}
+body.opened .dove.right{animation:doveInR 1.15s cubic-bezier(.3,.6,.3,1) forwards .18s,doveFloatR 3.6s ease-in-out 1.45s infinite}
+/* Doves fly in from off-screen sides as the curtains part: a gentle
+   arcing flight with a soft wing-flap tilt, settling into place in
+   ~1.15s, then a barely-there idle float so they feel alive. */
+@keyframes doveInL{
+  0%{opacity:0;transform:translate(-62vw,-34px) rotate(-7deg) scale(.82)}
+  18%{opacity:1}
+  35%{transform:translate(-38vw,6px) rotate(4deg) scale(.9)}
+  55%{transform:translate(-20vw,-16px) rotate(-4deg) scale(.95)}
+  75%{transform:translate(-7vw,4px) rotate(2deg) scale(.99)}
+  100%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}
+}
+@keyframes doveInR{
+  0%{opacity:0;transform:scaleX(-1) translate(-62vw,-34px) rotate(-7deg) scale(.82)}
+  18%{opacity:1}
+  35%{transform:scaleX(-1) translate(-38vw,6px) rotate(4deg) scale(.9)}
+  55%{transform:scaleX(-1) translate(-20vw,-16px) rotate(-4deg) scale(.95)}
+  75%{transform:scaleX(-1) translate(-7vw,4px) rotate(2deg) scale(.99)}
+  100%{opacity:1;transform:scaleX(-1) translate(0,0) rotate(0deg) scale(1)}
+}
+@keyframes doveFloatL{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes doveFloatR{0%,100%{transform:scaleX(-1) translateY(0)}50%{transform:scaleX(-1) translateY(-5px)}}
 .sparkle{position:absolute;width:5px;height:5px;border-radius:50%;background:#dceaff;box-shadow:0 0 10px 2px rgba(190,215,255,.8);opacity:0}
 body.opened .sparkle{animation:spark 1.8s ease-in-out infinite}
 @keyframes spark{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.25)}}
@@ -115,6 +139,14 @@ body.opened .sparkle{animation:spark 1.8s ease-in-out infinite}
 .names .word{display:inline-block;white-space:nowrap}
 .names .ch{display:inline-block;opacity:0;transform:translateY(14px)}
 body.opened .names .ch{opacity:1;transform:none}
+/* Names fade in one after the other on open: the groom's name first,
+   then the bride's — a soft rise-and-fade each. The rest of the hero
+   (Bismillah, date, venue) is visible immediately; only the names
+   follow this sequence. */
+.names .word{opacity:0}
+body.opened .names .nm-groom{animation:nameFade .9s ease forwards .15s}
+body.opened .names .nm-bride{animation:nameFade .9s ease forwards 1s}
+@keyframes nameFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .hero-date{font-family:var(--disp);letter-spacing:.22em;font-size:clamp(14px,3.6vw,17px);color:var(--ink);margin:16px 0 0;text-transform:uppercase}
 .hero-venue{color:var(--ink-dim);font-size:18px;font-style:italic;margin:6px 0 0}
 
@@ -386,7 +418,7 @@ body.opened .music-btn{display:flex}
   "use strict";
   /* Names written letter by letter */
   var namesEl = document.getElementById('namesLine');
-  var parts = [{t:'Rao Ahsan'},{amp:true},{t:'Nashra'}];
+  var parts = [{t:'Rao Ahsan',g:'nm-groom'},{amp:true},{t:'Nashra',g:'nm-bride'}];
   var delay = 90;
   parts.forEach(function(p){
     if(p.amp){
@@ -394,7 +426,7 @@ body.opened .music-btn{display:flex}
       a.style.display='block'; namesEl.appendChild(a); return;
     }
     p.t.split(' ').forEach(function(word,wi,arr){
-      var w=document.createElement('span'); w.className='word';
+      var w=document.createElement('span'); w.className='word'+(p.g?' '+p.g:'');
       word.split('').forEach(function(c){
         var s=document.createElement('span'); s.className='ch';
         s.textContent=c;
