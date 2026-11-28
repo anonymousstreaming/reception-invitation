@@ -51,7 +51,7 @@ img,svg{display:block;max-width:100%}
 
 /* ---------- Curtains (entry screen) ---------- */
 #curtainStage{position:fixed;inset:0;z-index:100;overflow:hidden;background:#2a1e05}
-.curtain{position:absolute;top:0;bottom:0;width:50.6%;z-index:2;transition:transform 2.4s cubic-bezier(.22,.75,.25,1);will-change:transform;background-color:#a37f2e;background-image:linear-gradient(90deg,rgba(60,40,6,.20),transparent 30%,rgba(255,244,200,.10) 55%,rgba(60,40,6,.24)),repeating-linear-gradient(90deg,rgba(70,48,8,.16) 0 3px,transparent 3px 27px),repeating-linear-gradient(90deg,#6e5416 0,#8a6d2b 12px,#b28c38 26px,#dcbc63 40px,#f6e7b2 50px,#dcbc63 60px,#b28c38 74px,#8a6d2b 88px,#6e5416 100px)}
+.curtain{position:absolute;top:0;bottom:0;width:50.6%;z-index:2;transition:transform 1.2s cubic-bezier(.22,.75,.25,1);will-change:transform;background-color:#a37f2e;background-image:linear-gradient(90deg,rgba(60,40,6,.20),transparent 30%,rgba(255,244,200,.10) 55%,rgba(60,40,6,.24)),repeating-linear-gradient(90deg,rgba(70,48,8,.16) 0 3px,transparent 3px 27px),repeating-linear-gradient(90deg,#6e5416 0,#8a6d2b 12px,#b28c38 26px,#dcbc63 40px,#f6e7b2 50px,#dcbc63 60px,#b28c38 74px,#8a6d2b 88px,#6e5416 100px)}
 .curtain::before{content:"";position:absolute;top:0;bottom:0;width:8px;z-index:1;background:repeating-linear-gradient(45deg,#8a6d2b 0 6px,#f2dd9a 6px 12px,#a37f2e 12px 18px);box-shadow:0 0 6px rgba(58,40,6,.35)}
 .curtain.left::before{right:0}
 .curtain.right::before{left:0}
@@ -59,17 +59,17 @@ img,svg{display:block;max-width:100%}
 .curtain.left{left:0;box-shadow:inset -38px 0 50px -18px rgba(74,52,8,.55)}
 .curtain.right{right:0;box-shadow:inset 38px 0 50px -18px rgba(74,52,8,.55)}
 /* gold rod with ball finials */
-.rod{position:absolute;top:12px;left:26px;right:26px;height:11px;border-radius:6px;z-index:6;pointer-events:none;background:linear-gradient(180deg,#8a6d2b 0%,#f5e7bd 38%,#c9a24b 62%,#6e5416 100%);box-shadow:0 2px 6px rgba(40,28,4,.55);transition:opacity 1.1s ease .7s}
+.rod{position:absolute;top:12px;left:26px;right:26px;height:11px;border-radius:6px;z-index:6;pointer-events:none;background:linear-gradient(180deg,#8a6d2b 0%,#f5e7bd 38%,#c9a24b 62%,#6e5416 100%);box-shadow:0 2px 6px rgba(40,28,4,.55);transition:opacity .6s ease .3s}
 .rod::before,.rod::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle at 35% 32%,#fdf6d8,#e9cf7e 45%,#a37f2e 78%,#6e5416);box-shadow:0 2px 6px rgba(40,28,4,.5)}
 .rod::before{left:-20px}
 .rod::after{right:-20px}
 /* swagged valance across the top */
-.valance{position:absolute;top:0;left:0;right:0;height:118px;z-index:4;pointer-events:none;transition:opacity 1.1s ease .7s;filter:drop-shadow(0 10px 12px rgba(46,32,4,.45))}
+.valance{position:absolute;top:0;left:0;right:0;height:118px;z-index:4;pointer-events:none;transition:opacity .6s ease .3s;filter:drop-shadow(0 10px 12px rgba(46,32,4,.45))}
 .valance svg{width:100%;height:100%}
 #curtainStage.open .valance,#curtainStage.open .rod{opacity:0}
 #curtainStage.open .curtain.left{transform:translateX(-103%)}
 #curtainStage.open .curtain.right{transform:translateX(103%)}
-#curtainStage.gone{pointer-events:none;visibility:hidden;transition:visibility 0s 2.5s}
+#curtainStage.gone{pointer-events:none;visibility:hidden;transition:visibility 0s 1.3s}
 .curtain-center{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s ease}
 #curtainStage.open .curtain-center{opacity:0}
 .curtain-invited{font-family:var(--script);font-size:clamp(52px,13vw,84px);line-height:1.25;color:#4a3208;margin:0;text-shadow:0 1px 0 rgba(255,248,220,.7),0 3px 18px rgba(120,90,30,.35)}
@@ -114,8 +114,7 @@ body.opened .sparkle{animation:spark 1.8s ease-in-out infinite}
 .names .amp{display:block;font-size:.45em;color:var(--gold);margin:-6px 0}
 .names .word{display:inline-block;white-space:nowrap}
 .names .ch{display:inline-block;opacity:0;transform:translateY(14px)}
-body.opened .names .ch{animation:writeIn .32s ease forwards}
-@keyframes writeIn{to{opacity:1;transform:translateY(0)}}
+body.opened .names .ch{opacity:1;transform:none}
 .hero-date{font-family:var(--disp);letter-spacing:.22em;font-size:clamp(14px,3.6vw,17px);color:var(--ink);margin:16px 0 0;text-transform:uppercase}
 .hero-venue{color:var(--ink-dim);font-size:18px;font-style:italic;margin:6px 0 0}
 
@@ -170,6 +169,14 @@ body.opened .names .ch{animation:writeIn .32s ease forwards}
 footer{padding:44px 0 0;text-align:center;color:var(--ink-faint)}
 footer .fin{font-family:var(--script);font-size:34px;color:var(--gold-pale);margin:0 0 6px}
 footer p{margin:0;font-size:15px;font-style:italic}
+/* background music: hidden YouTube player + small mute toggle */
+#ytMusic{position:fixed;left:-9999px;top:0;width:2px;height:2px;overflow:hidden;pointer-events:none}
+.music-btn{position:fixed;right:16px;bottom:16px;z-index:90;width:44px;height:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(23,20,16,.88);color:var(--gold-light);display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45);padding:0}
+body.opened .music-btn{display:flex}
+.music-btn svg{width:20px;height:20px}
+.music-btn .ico-off{display:none}
+.music-btn.muted .ico-on{display:none}
+.music-btn.muted .ico-off{display:block}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 /* tiny scroll-down cue at the bottom of each section */
@@ -367,6 +374,13 @@ footer p{margin:0;font-size:15px;font-style:italic}
   </section>
 </main>
 
+<!-- Hidden YouTube player for the background music (starts on tap) -->
+<div id="ytMusic" aria-hidden="true"><div id="ytPlayer"></div></div>
+<button class="music-btn" id="musicBtn" type="button" aria-label="Mute background music" aria-pressed="false">
+  <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+  <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M16 9l6 6M22 9l-6 6"/></svg>
+</button>
+
 <script>
 (function(){
   "use strict";
@@ -400,44 +414,42 @@ footer p{margin:0;font-size:15px;font-style:italic}
     if(stage.classList.contains('open')) return;
     stage.classList.add('open');
     startAudio();
-    /* Curtains part slowly (2.4s) — the invitation behind them is
-       revealed partway through the parting, and the stage is removed
-       only once the curtains have fully settled open. */
-    setTimeout(function(){
-      document.body.classList.add('opened');
-      document.body.classList.remove('locked');
-    },1100);
-    setTimeout(function(){ stage.classList.add('gone'); },2500);
+    startMusic();
+    /* No delay at all: the invitation (Bismillah, names, date, venue)
+       is live the instant of the tap, so it is already fully there as
+       the curtains part (1.2s). The stage is removed once the curtains
+       have fully settled open. */
+    document.body.classList.add('opened');
+    document.body.classList.remove('locked');
+    setTimeout(function(){ stage.classList.add('gone'); },1300);
   }
   document.getElementById('curtainBtn').addEventListener('click',partCurtains);
   stage.addEventListener('click',partCurtains);
 
-  /* ---------- Sound (Web Audio only — no audio files) ----------
-     Just one very soft, light curtain swish on tap — no background
-     music. Kept well under half the previous swish volume. */
+  /* ---------- Curtain sound: one extremely soft swish ----------
+     Just a faint hint of fabric as the curtains part — far quieter
+     than before (peak gain 0.014), matched to the 1.2s opening. */
   var actx=null;
   function playSwish(){
-    var t=actx.currentTime, dur=2.3;
+    var t=actx.currentTime, dur=1.2;
     var len=Math.floor(actx.sampleRate*dur), buf=actx.createBuffer(1,len,actx.sampleRate), d=buf.getChannelData(0), i;
     for(i=0;i<len;i++){ d[i]=Math.random()*2-1; }
-    /* airy drape swish: band-passed noise sweeping down */
     var src=actx.createBufferSource(); src.buffer=buf;
     var bp=actx.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=0.8;
-    bp.frequency.setValueAtTime(2600,t);
-    bp.frequency.exponentialRampToValueAtTime(420,t+dur*0.9);
+    bp.frequency.setValueAtTime(2400,t);
+    bp.frequency.exponentialRampToValueAtTime(500,t+dur*0.9);
     var g=actx.createGain();
     g.gain.setValueAtTime(0.0001,t);
-    g.gain.exponentialRampToValueAtTime(0.05,t+0.3);
-    g.gain.setValueAtTime(0.05,t+dur*0.55);
+    g.gain.exponentialRampToValueAtTime(0.014,t+0.25);
+    g.gain.setValueAtTime(0.014,t+dur*0.5);
     g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
     src.connect(bp); bp.connect(g); g.connect(actx.destination);
     src.start(t); src.stop(t+dur);
-    /* soft low fabric body underneath */
     var src2=actx.createBufferSource(); src2.buffer=buf;
-    var lp=actx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=380;
+    var lp=actx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=360;
     var g2=actx.createGain();
     g2.gain.setValueAtTime(0.0001,t);
-    g2.gain.exponentialRampToValueAtTime(0.018,t+0.4);
+    g2.gain.exponentialRampToValueAtTime(0.005,t+0.3);
     g2.gain.exponentialRampToValueAtTime(0.0001,t+dur*0.95);
     src2.connect(lp); lp.connect(g2); g2.connect(actx.destination);
     src2.start(t); src2.stop(t+dur);
@@ -451,6 +463,44 @@ footer p{margin:0;font-size:15px;font-style:italic}
       playSwish();
     }catch(e){ actx=null; }
   }
+
+  /* ---------- Background music (hidden YouTube player) ----------
+     The user's chosen track ("No Copyright Music, Relaxing Background
+     Music", video uhFZ-gbz5Q8) plays from a hidden YouTube embed —
+     no download. It starts on the "Tap to open" tap, loops, and stays
+     at a very low volume, alongside the faint curtain swish above. */
+  var ytPlayer=null, ytReady=false, musicWanted=false, musicMuted=false;
+  var ytTag=document.createElement('script');
+  ytTag.src='https://www.youtube.com/iframe_api';
+  document.head.appendChild(ytTag);
+  window.onYouTubeIframeAPIReady=function(){
+    ytPlayer=new YT.Player('ytPlayer',{
+      videoId:'uhFZ-gbz5Q8',
+      playerVars:{autoplay:0,loop:1,playlist:'uhFZ-gbz5Q8',controls:0,disablekb:1,modestbranding:1,playsinline:1,rel:0},
+      events:{onReady:function(){
+        ytReady=true;
+        ytPlayer.setVolume(12);
+        if(musicWanted){ ytPlayer.playVideo(); }
+      }}
+    });
+  };
+  function startMusic(){
+    musicWanted=true;
+    if(ytReady&&ytPlayer&&ytPlayer.playVideo){
+      ytPlayer.setVolume(12);
+      ytPlayer.playVideo();
+    }
+  }
+  var musicBtn=document.getElementById('musicBtn');
+  musicBtn.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(!ytPlayer||!ytPlayer.mute) return;
+    musicMuted=!musicMuted;
+    if(musicMuted){ ytPlayer.mute(); } else { ytPlayer.unMute(); ytPlayer.setVolume(12); }
+    musicBtn.classList.toggle('muted',musicMuted);
+    musicBtn.setAttribute('aria-pressed',musicMuted?'true':'false');
+    musicBtn.setAttribute('aria-label',musicMuted?'Unmute background music':'Mute background music');
+  });
 
   /* Reveal on scroll */
   var io=new IntersectionObserver(function(es){
