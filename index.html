@@ -56,22 +56,14 @@ img,svg{display:block;max-width:100%}
    is visible through the widening gap while the curtains are still
    parting, instead of only after they have fully opened. */
 #curtainStage.open{background:transparent;pointer-events:none}
-.curtain{position:absolute;top:0;bottom:0;width:50.6%;z-index:2;transition:transform 1.2s cubic-bezier(.22,.75,.25,1);will-change:transform;background-color:#a37f2e;background-image:linear-gradient(90deg,rgba(60,40,6,.20),transparent 30%,rgba(255,244,200,.10) 55%,rgba(60,40,6,.24)),repeating-linear-gradient(90deg,rgba(70,48,8,.16) 0 3px,transparent 3px 27px),repeating-linear-gradient(90deg,#6e5416 0,#8a6d2b 12px,#b28c38 26px,#dcbc63 40px,#f6e7b2 50px,#dcbc63 60px,#b28c38 74px,#8a6d2b 88px,#6e5416 100px)}
-.curtain::before{content:"";position:absolute;top:0;bottom:0;width:8px;z-index:1;background:repeating-linear-gradient(45deg,#8a6d2b 0 6px,#f2dd9a 6px 12px,#a37f2e 12px 18px);box-shadow:0 0 6px rgba(58,40,6,.35)}
+.curtain{position:absolute;top:0;bottom:0;width:50.6%;z-index:2;transition:transform 1.2s cubic-bezier(.22,.75,.25,1);will-change:transform;background-color:#f4e8cb;background-image:radial-gradient(ellipse 130% 55% at 50% 40%,rgba(255,252,238,.6),transparent 62%),repeating-linear-gradient(90deg,rgba(178,140,62,.13) 0 2px,transparent 2px 26px),repeating-linear-gradient(90deg,#e7d3a4 0,#f7edd6 13px,#fffaf0 25px,#f2e3c0 39px,#e2cb97 51px,#f7edd6 65px,#fffaf0 77px,#e7d3a4 100px)}
+.curtain .vines{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.curtain::before{content:"";position:absolute;top:0;bottom:0;width:10px;z-index:3;background:linear-gradient(90deg,transparent,rgba(255,253,244,.95) 45%,rgba(203,164,84,.45) 78%,transparent);filter:blur(.4px)}
 .curtain.left::before{right:0}
 .curtain.right::before{left:0}
-.curtain::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(74,54,12,.5) 0,rgba(74,54,12,.5) 24px,rgba(246,231,178,.55) 24px,rgba(246,231,178,.55) 27px,transparent 34px),radial-gradient(ellipse 130% 50% at 50% 26%,rgba(255,242,196,.22),transparent 62%),linear-gradient(180deg,rgba(58,40,6,.5),transparent 20%,transparent 80%,rgba(58,40,6,.55))}
-.curtain.left{left:0;box-shadow:inset -38px 0 50px -18px rgba(74,52,8,.55)}
-.curtain.right{right:0;box-shadow:inset 38px 0 50px -18px rgba(74,52,8,.55)}
-/* gold rod with ball finials */
-.rod{position:absolute;top:12px;left:26px;right:26px;height:11px;border-radius:6px;z-index:6;pointer-events:none;background:linear-gradient(180deg,#8a6d2b 0%,#f5e7bd 38%,#c9a24b 62%,#6e5416 100%);box-shadow:0 2px 6px rgba(40,28,4,.55);transition:opacity .6s ease .3s}
-.rod::before,.rod::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle at 35% 32%,#fdf6d8,#e9cf7e 45%,#a37f2e 78%,#6e5416);box-shadow:0 2px 6px rgba(40,28,4,.5)}
-.rod::before{left:-20px}
-.rod::after{right:-20px}
-/* swagged valance across the top */
-.valance{position:absolute;top:0;left:0;right:0;height:118px;z-index:4;pointer-events:none;transition:opacity .6s ease .3s;filter:drop-shadow(0 10px 12px rgba(46,32,4,.45))}
-.valance svg{width:100%;height:100%}
-#curtainStage.open .valance,#curtainStage.open .rod{opacity:0}
+.curtain::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 120% 46% at 50% 30%,rgba(255,250,228,.4),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.38),transparent 16%,transparent 82%,rgba(178,140,62,.20))}
+.curtain.left{left:0;box-shadow:inset -30px 0 44px -16px rgba(150,112,44,.35)}
+.curtain.right{right:0;box-shadow:inset 30px 0 44px -16px rgba(150,112,44,.35)}
 /* Open curtains leave the screen completely: each one slides fully
    off its own side (curtain is 50.6% wide; sliding 102% of its own
    width moves it entirely past the edge, trim and shadow included),
@@ -80,13 +72,20 @@ img,svg{display:block;max-width:100%}
    The stage itself stays in place (pointer-events off, above). */
 #curtainStage.open .curtain.left{transform:translateX(-102%)}
 #curtainStage.open .curtain.right{transform:translateX(102%)}
-.curtain-center{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s ease}
+.curtain-center{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s ease;isolation:isolate}
+/* Soft golden glow pooled behind the centre text, as in the reference
+   photo: a warm halo that lifts "You are invited" and "Tap to open"
+   off the sheer curtain so both read clearly and prominently. */
+.curtain-center::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);width:min(640px,130vw);height:min(540px,72vh);z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,rgba(255,243,205,.95) 0%,rgba(250,224,155,.55) 40%,rgba(243,206,118,.20) 64%,transparent 76%)}
 #curtainStage.open .curtain-center{opacity:0}
-.curtain-invited{font-family:var(--script);font-size:clamp(52px,13vw,84px);line-height:1.25;color:#4a3208;margin:0;text-shadow:0 1px 0 rgba(255,248,220,.7),0 3px 18px rgba(120,90,30,.35)}
+.curtain-invited{font-family:var(--script);font-size:clamp(52px,13vw,84px);line-height:1.25;color:#4a3208;margin:0;text-shadow:0 0 30px rgba(255,246,214,.95),0 0 12px rgba(255,250,228,.9),0 1px 0 rgba(255,250,230,.8),0 3px 16px rgba(146,110,40,.30)}
 .curtain-rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto 0;width:200px}
 .curtain-rule::before,.curtain-rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#8a6d2b,transparent)}
 .curtain-rule span{color:#8a6d2b;font-size:11px}
-.curtain-tap{margin-top:20px;background:none;border:none;cursor:pointer;font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.38em;text-indent:.38em;text-transform:uppercase;color:#5a4315;padding:14px 20px;animation:tapPulse 2.6s ease-in-out infinite}
+.curtain-tap{position:relative;margin-top:20px;background:none;border:none;cursor:pointer;font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.38em;text-indent:.38em;text-transform:uppercase;color:#5a4315;padding:14px 20px;animation:tapPulse 2.6s ease-in-out infinite;text-shadow:0 0 18px rgba(255,246,214,.95),0 1px 0 rgba(255,250,230,.8)}
+.curtain-tap::before,.curtain-tap::after{content:"";position:absolute;top:50%;width:36px;height:1px}
+.curtain-tap::before{right:100%;background:linear-gradient(90deg,transparent,#8a6d2b)}
+.curtain-tap::after{left:100%;background:linear-gradient(270deg,transparent,#8a6d2b)}
 @keyframes tapPulse{0%,100%{opacity:.6}50%{opacity:1}}
 
 /* ---------- Layout ---------- */
@@ -161,18 +160,18 @@ body.opened .sparkle{animation:spark 1.8s ease-in-out infinite}
 .names .word{display:inline-block;white-space:nowrap}
 .names .ch{display:inline-block;opacity:0;transform:translateY(14px)}
 body.opened .names .ch{opacity:1;transform:none}
-/* Names fade in one after the other on open: the groom's name first,
-   then the bride's — both with the SAME long, soft 2.4s fade (opacity
-   plus a gentle rise from below, gentle easing throughout, no sudden
-   appearance). Delays are balanced: the groom waits a little after the
-   tap (0.8s, so his fade is properly visible rather than already done
-   behind the parting curtains) and the bride follows just 1.1s after
-   him (1.9s), not much later. The rest of the hero (Bismillah, date,
-   venue) is visible immediately; only the names follow this sequence. */
+/* Both names fade in TOGETHER on open — no sequence: the groom's and
+   bride's names share the SAME delay (0.8s after the tap, so the fade
+   is properly visible rather than already done behind the parting
+   curtains) and the SAME long, soft 2.4s fade. Each name slides in
+   gently from the LEFT (translateX from the left to 0) while fading in
+   (opacity), gentle easing throughout, no sudden appearance and no
+   rise from below. The rest of the hero (Bismillah, date, venue) is
+   visible immediately; only the names follow this fade. */
 .names .word{opacity:0}
 body.opened .names .nm-groom{animation:nameFade 2.4s cubic-bezier(.25,.6,.25,1) forwards .8s}
-body.opened .names .nm-bride{animation:nameFade 2.4s cubic-bezier(.25,.6,.25,1) forwards 1.9s}
-@keyframes nameFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+body.opened .names .nm-bride{animation:nameFade 2.4s cubic-bezier(.25,.6,.25,1) forwards .8s}
+@keyframes nameFade{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:translateX(0)}}
 .hero-date{font-family:var(--serif);font-weight:500;letter-spacing:.12em;font-size:clamp(15px,4vw,18px);color:var(--hb);margin:10px 0 0}
 
 /* letter */
@@ -268,28 +267,84 @@ body.opened .music-btn{display:flex}
 
 <!-- ======== SHEER CURTAINS (first screen — the only entry screen) ======== -->
 <div id="curtainStage" role="dialog" aria-label="You are invited — tap to open">
-  <div class="curtain left"></div>
-  <div class="curtain right"></div>
-  <div class="valance" aria-hidden="true">
-    <svg viewBox="0 0 800 120" preserveAspectRatio="none" focusable="false">
-      <defs>
-        <linearGradient id="valGold" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#7a5a18"/><stop offset=".3" stop-color="#c9a24b"/><stop offset=".55" stop-color="#f2dd9a"/><stop offset=".8" stop-color="#b28c38"/><stop offset="1" stop-color="#6e5416"/>
-        </linearGradient>
-        <radialGradient id="valBead" cx=".35" cy=".3" r=".9">
-          <stop offset="0" stop-color="#fdf6d8"/><stop offset=".55" stop-color="#e9cf7e"/><stop offset="1" stop-color="#8a6d2b"/>
-        </radialGradient>
-      </defs>
-      <path d="M0,0 H800 V28 C766,94 634,94 600,28 C566,94 434,94 400,28 C366,94 234,94 200,28 C166,94 34,94 0,28 Z" fill="url(#valGold)"/>
-      <g stroke="rgba(96,68,14,.30)" stroke-width="6" fill="none" stroke-linecap="round">
-        <path d="M200,32 C196,54 194,68 196,86"/><path d="M400,32 C396,54 394,68 396,86"/><path d="M600,32 C596,54 594,68 596,86"/>
-        <path d="M100,46 C98,62 98,74 100,88"/><path d="M300,46 C298,62 298,74 300,88"/><path d="M500,46 C498,62 498,74 500,88"/><path d="M700,46 C698,62 698,74 700,88"/>
+  <div class="curtain left">
+    <svg class="vines" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs><path id="lfL" d="M0,0 C9,-8 21,-8 30,0 C21,8 9,8 0,0 Z"/></defs>
+      <g fill="none" stroke="#bb943a" stroke-linecap="round">
+        <path d="M30,810 C66,650 40,480 100,330 C142,226 128,120 196,30" stroke-width="2.4" opacity=".7" vector-effect="non-scaling-stroke"/>
+        <path d="M96,810 C128,676 108,548 168,436 C214,350 206,268 262,196" stroke-width="2.1" opacity=".65" vector-effect="non-scaling-stroke"/>
+        <path d="M170,810 C196,700 184,596 232,506 C272,432 266,356 312,288" stroke-width="1.9" opacity=".6" vector-effect="non-scaling-stroke"/>
+        <path d="M258,810 C282,716 274,624 314,548 C346,486 342,420 380,362" stroke-width="1.7" opacity=".55" vector-effect="non-scaling-stroke"/>
+        <path d="M58,560 C36,528 20,506 12,472" stroke-width="1.4" opacity=".6" vector-effect="non-scaling-stroke"/>
+        <path d="M132,470 C162,442 190,432 222,434" stroke-width="1.4" opacity=".6" vector-effect="non-scaling-stroke"/>
+        <path d="M214,540 C192,512 172,498 146,490" stroke-width="1.3" opacity=".55" vector-effect="non-scaling-stroke"/>
+        <path d="M300,470 C326,446 350,438 376,440" stroke-width="1.3" opacity=".55" vector-effect="non-scaling-stroke"/>
+        <path d="M84,300 C64,272 46,258 22,250" stroke-width="1.3" opacity=".55" vector-effect="non-scaling-stroke"/>
+        <path d="M238,300 C262,276 286,266 312,268" stroke-width="1.3" opacity=".5" vector-effect="non-scaling-stroke"/>
       </g>
-      <path d="M800,28 C766,94 634,94 600,28 C566,94 434,94 400,28 C366,94 234,94 200,28 C166,94 34,94 0,28" transform="translate(0,-3)" fill="none" stroke="#f8ecc0" stroke-width="2" opacity=".75"/>
-      <circle cx="200" cy="27" r="5" fill="url(#valBead)"/><circle cx="400" cy="27" r="5" fill="url(#valBead)"/><circle cx="600" cy="27" r="5" fill="url(#valBead)"/>
+      <g fill="#c39a3f">
+        <use href="#lfL" transform="translate(16,466) rotate(-52)" opacity=".8"/>
+        <use href="#lfL" transform="translate(98,326) rotate(-24) scale(.9)" opacity=".8"/>
+        <use href="#lfL" transform="translate(196,32) rotate(14) scale(.8)" opacity=".75"/>
+        <use href="#lfL" transform="translate(224,430) rotate(6) scale(.95)" opacity=".8"/>
+        <use href="#lfL" transform="translate(144,488) rotate(168) scale(.8)" opacity=".75"/>
+        <use href="#lfL" transform="translate(264,192) rotate(-16) scale(.85)" opacity=".8"/>
+        <use href="#lfL" transform="translate(378,436) rotate(4) scale(.9)" opacity=".75"/>
+        <use href="#lfL" transform="translate(314,264) rotate(22) scale(.8)" opacity=".75"/>
+        <use href="#lfL" transform="translate(20,246) rotate(-34) scale(.8)" opacity=".75"/>
+        <use href="#lfL" transform="translate(382,358) rotate(-20) scale(.85)" opacity=".75"/>
+        <use href="#lfL" transform="translate(58,556) rotate(140) scale(.75)" opacity=".7"/>
+        <use href="#lfL" transform="translate(300,466) rotate(150) scale(.7)" opacity=".7"/>
+        <use href="#lfL" transform="translate(126,124) rotate(-30) scale(.7)" opacity=".7"/>
+        <use href="#lfL" transform="translate(206,262) rotate(30) scale(.7)" opacity=".7"/>
+        <use href="#lfL" transform="translate(180,640) rotate(-18) scale(.55)" opacity=".35"/>
+        <use href="#lfL" transform="translate(92,700) rotate(24) scale(.55)" opacity=".35"/>
+        <use href="#lfL" transform="translate(300,660) rotate(-42) scale(.55)" opacity=".35"/>
+      </g>
+      <g fill="#dcbc63" opacity=".85">
+        <circle cx="70" cy="602" r="4"/><circle cx="150" cy="382" r="3.4"/><circle cx="242" cy="470" r="3.8"/><circle cx="332" cy="408" r="3.2"/><circle cx="108" cy="222" r="3"/><circle cx="292" cy="238" r="3.4"/><circle cx="356" cy="540" r="3"/>
+      </g>
     </svg>
   </div>
-  <div class="rod" aria-hidden="true"></div>
+  <div class="curtain right">
+    <svg class="vines" style="transform:scaleX(-1)" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs><path id="lfR" d="M0,0 C9,-8 21,-8 30,0 C21,8 9,8 0,0 Z"/></defs>
+      <g fill="none" stroke="#bb943a" stroke-linecap="round">
+        <path d="M30,810 C66,650 40,480 100,330 C142,226 128,120 196,30" stroke-width="2.4" opacity=".7" vector-effect="non-scaling-stroke"/>
+        <path d="M96,810 C128,676 108,548 168,436 C214,350 206,268 262,196" stroke-width="2.1" opacity=".65" vector-effect="non-scaling-stroke"/>
+        <path d="M170,810 C196,700 184,596 232,506 C272,432 266,356 312,288" stroke-width="1.9" opacity=".6" vector-effect="non-scaling-stroke"/>
+        <path d="M258,810 C282,716 274,624 314,548 C346,486 342,420 380,362" stroke-width="1.7" opacity=".55" vector-effect="non-scaling-stroke"/>
+        <path d="M58,560 C36,528 20,506 12,472" stroke-width="1.4" opacity=".6" vector-effect="non-scaling-stroke"/>
+        <path d="M132,470 C162,442 190,432 222,434" stroke-width="1.4" opacity=".6" vector-effect="non-scaling-stroke"/>
+        <path d="M214,540 C192,512 172,498 146,490" stroke-width="1.3" opacity=".55" vector-effect="non-scaling-stroke"/>
+        <path d="M300,470 C326,446 350,438 376,440" stroke-width="1.3" opacity=".55" vector-effect="non-scaling-stroke"/>
+        <path d="M84,300 C64,272 46,258 22,250" stroke-width="1.3" opacity=".55" vector-effect="non-scaling-stroke"/>
+        <path d="M238,300 C262,276 286,266 312,268" stroke-width="1.3" opacity=".5" vector-effect="non-scaling-stroke"/>
+      </g>
+      <g fill="#c39a3f">
+        <use href="#lfR" transform="translate(16,466) rotate(-52)" opacity=".8"/>
+        <use href="#lfR" transform="translate(98,326) rotate(-24) scale(.9)" opacity=".8"/>
+        <use href="#lfR" transform="translate(196,32) rotate(14) scale(.8)" opacity=".75"/>
+        <use href="#lfR" transform="translate(224,430) rotate(6) scale(.95)" opacity=".8"/>
+        <use href="#lfR" transform="translate(144,488) rotate(168) scale(.8)" opacity=".75"/>
+        <use href="#lfR" transform="translate(264,192) rotate(-16) scale(.85)" opacity=".8"/>
+        <use href="#lfR" transform="translate(378,436) rotate(4) scale(.9)" opacity=".75"/>
+        <use href="#lfR" transform="translate(314,264) rotate(22) scale(.8)" opacity=".75"/>
+        <use href="#lfR" transform="translate(20,246) rotate(-34) scale(.8)" opacity=".75"/>
+        <use href="#lfR" transform="translate(382,358) rotate(-20) scale(.85)" opacity=".75"/>
+        <use href="#lfR" transform="translate(58,556) rotate(140) scale(.75)" opacity=".7"/>
+        <use href="#lfR" transform="translate(300,466) rotate(150) scale(.7)" opacity=".7"/>
+        <use href="#lfR" transform="translate(126,124) rotate(-30) scale(.7)" opacity=".7"/>
+        <use href="#lfR" transform="translate(206,262) rotate(30) scale(.7)" opacity=".7"/>
+        <use href="#lfR" transform="translate(180,640) rotate(-18) scale(.55)" opacity=".35"/>
+        <use href="#lfR" transform="translate(92,700) rotate(24) scale(.55)" opacity=".35"/>
+        <use href="#lfR" transform="translate(300,660) rotate(-42) scale(.55)" opacity=".35"/>
+      </g>
+      <g fill="#dcbc63" opacity=".85">
+        <circle cx="70" cy="602" r="4"/><circle cx="150" cy="382" r="3.4"/><circle cx="242" cy="470" r="3.8"/><circle cx="332" cy="408" r="3.2"/><circle cx="108" cy="222" r="3"/><circle cx="292" cy="238" r="3.4"/><circle cx="356" cy="540" r="3"/>
+      </g>
+    </svg>
+  </div>
   <div class="curtain-center">
     <p class="curtain-invited">You are invited</p>
     <div class="curtain-rule"><span>◆</span></div>
