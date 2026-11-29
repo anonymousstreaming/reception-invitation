@@ -38,7 +38,7 @@
   --sans:"Jost",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory;overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);overflow-x:hidden}
 body.locked{overflow:hidden}
 ::selection{background:var(--gold);color:#1a1405}
@@ -219,7 +219,7 @@ section.theme-cream .scroll-cue{color:#a5813c}
 .scratch-box{width:100%;position:relative;height:230px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
 .scratch-under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:radial-gradient(circle at 50% 35%,#2b2110,#171208 75%);padding:16px}
 .scratch-under .d1{font-family:var(--sans);letter-spacing:.34em;text-indent:.34em;font-size:11px;color:var(--gold);text-transform:uppercase}
-.scratch-under .d2{font-family:var(--disp);font-size:clamp(26px,7vw,36px);color:var(--gold-pale);letter-spacing:.04em;line-height:1.2}
+.scratch-under .d2{font-family:var(--disp);font-size:clamp(18px,5.6vw,36px);color:var(--gold-pale);letter-spacing:.04em;line-height:1.2}
 .scratch-under .d3{font-size:19px;color:var(--ink);font-style:italic}
 #scratchCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 .scratch-hint{font-style:italic;color:var(--ink-faint);font-size:16px;margin:14px 0 0}
@@ -230,9 +230,9 @@ section.theme-cream .scroll-cue{color:#a5813c}
 .drow{display:flex;gap:16px;padding:16px 6px;border-bottom:1px solid rgba(201,162,75,.16);align-items:baseline}
 .drow:last-child{border-bottom:none}
 .drow .k{font-family:var(--sans);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);width:96px;flex:none;padding-top:4px}
-.drow .v{font-size:20px;line-height:1.45}
+.drow .v{font-size:20px;line-height:1.45;flex:1;min-width:0}
 .drow .v small{display:block;color:var(--ink-faint);font-size:15.5px;font-style:italic}
-.time-line{display:flex;align-items:center;gap:12px}
+.time-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .time-line+.time-line{margin-top:12px}
 .time-line svg{width:36px;height:27px;flex:none;color:var(--gold)}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
@@ -282,8 +282,27 @@ body.opened .music-btn{display:flex}
   .drow{padding:12px 4px}
   .drow .v{font-size:18px}
   .scratch-box{height:200px}
-  .cell{min-width:66px;padding:12px 6px 10px}
+  .cell{min-width:62px;padding:12px 6px 10px}
   .cell b{font-size:28px}
+  .count{gap:8px}
+  /* Details rows stack on narrow phones: the label sits above the
+     value, so DATE / TIME / VENUE values get the card's full width
+     instead of being squeezed beside a fixed label column and
+     wrapping badly against the right edge. */
+  .drow{flex-direction:column;gap:3px}
+  .drow .k{width:auto;padding-top:0}
+  .time-line{gap:10px}
+  .time-line svg{width:32px;height:24px}
+  .scratch-under .d2{letter-spacing:.02em}
+  .scratch-under .d3{font-size:16.5px}
+  /* Action buttons stack full-width, one per row, so nothing is
+     pushed past the card edge… */
+  .btn-row{flex-direction:column;align-items:stretch}
+  .btn-row .btn{width:100%}
+  /* …and the floating music toggle moves to the top-left corner,
+     away from the button rows at the bottom of the details and
+     RSVP sections, so it can never overlap them. */
+  .music-btn{top:14px;left:14px;right:auto;bottom:auto}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
