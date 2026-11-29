@@ -241,6 +241,59 @@ section.theme-cream .scroll-cue{color:#a5813c}
 .btn.ghost{background:transparent;color:var(--gold-light)}
 .btn svg{width:17px;height:17px;flex:none}
 
+/* Details (When & Where) — tightened so the whole section, from the
+   WALIMA DETAILS eyebrow down to the ADD TO CALENDAR button, fits
+   inside one screen even on short phones. Only spacing and padding
+   shrink; design, colours, buttons and layout are unchanged. */
+.details-sec{padding-top:16px;padding-bottom:16px}
+.details-sec .divider{margin:10px auto 18px}
+.details-sec .frame{padding:26px 22px}
+.details-sec .btn-row{margin-top:22px}
+@media (max-height:820px){
+  .details-sec .frame{padding:22px 18px}
+  .details-sec .drow{padding:13px 4px}
+  .details-sec .btn-row{margin-top:18px}
+}
+@media (max-height:720px){
+  .details-sec{padding-top:8px;padding-bottom:8px}
+  .details-sec .eyebrow{margin-bottom:8px}
+  .details-sec h2.sec-title{margin-bottom:6px}
+  .details-sec .divider{margin:6px auto 10px}
+  .details-sec .frame{padding:16px 14px}
+  .details-sec .drow{padding:8px 4px}
+  .details-sec .time-line+.time-line{margin-top:8px}
+  .details-sec .btn-row{margin-top:14px;gap:10px}
+}
+@media (max-height:620px){
+  .details-sec .frame{padding:12px 12px}
+  .details-sec .drow{padding:6px 2px}
+  .details-sec .drow .v{font-size:17px;line-height:1.35}
+  .details-sec .drow .v small{font-size:14px}
+  .details-sec .btn-row{margin-top:10px}
+  .details-sec .btn{padding:9px 15px;font-size:12px}
+}
+/* DATE & TIME stay on ONE line each: the date never drops "2027"
+   onto its own line, and each time (icon + Gathering/Dinner +
+   8:00 PM / 9:00 PM) never wraps its time underneath. On small
+   screens the label column and card side padding narrow a little
+   and the value type steps down slightly to make room — layout,
+   design and colours are otherwise unchanged. */
+.details-sec .date-val{white-space:nowrap}
+.details-sec .time-line{flex-wrap:nowrap;white-space:nowrap}
+@media (max-width:560px){
+  .details-sec .drow{gap:10px}
+  .details-sec .drow .k{width:62px;letter-spacing:.16em}
+  .details-sec .frame{padding-left:14px;padding-right:14px}
+  .details-sec .drow .v{font-size:17.5px}
+  .details-sec .time-line{gap:8px}
+  .details-sec .time-line svg{width:30px;height:23px}
+}
+@media (max-width:380px){
+  .details-sec .drow .k{width:54px}
+  .details-sec .drow .v{font-size:16px}
+  .details-sec .time-line svg{width:26px;height:20px}
+}
+
 /* countdown */
 .count{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .cell{min-width:76px;padding:16px 8px 12px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(180deg,var(--panel2),var(--panel))}
@@ -558,7 +611,7 @@ body.opened .music-btn{display:flex}
   </section>
 
   <!-- ======== DETAILS ======== -->
-  <section class="reveal">
+  <section class="reveal details-sec">
     <p class="eyebrow">Walima Details</p>
     <h2 class="sec-title">When &amp; Where</h2>
     <div class="divider"><span>◆</span></div>
@@ -566,7 +619,7 @@ body.opened .music-btn{display:flex}
       <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
       <div class="detail-rows">
         <div class="drow"><div class="k">Event</div><div class="v">Walima Reception &amp; Dinner<small>Hosted by Mr. &amp; Mrs. Rao Muhammad Aslam Rajput</small></div></div>
-        <div class="drow"><div class="k">Date</div><div class="v">Sunday, 10 January 2027</div></div>
+        <div class="drow"><div class="k">Date</div><div class="v date-val">Sunday, 10 January 2027</div></div>
         <div class="drow"><div class="k">Time</div><div class="v">
           <span class="time-line"><svg viewBox="0 0 48 36" fill="currentColor" aria-hidden="true"><circle cx="24" cy="8" r="4"/><circle cx="9.5" cy="10.5" r="3.2"/><circle cx="38.5" cy="10.5" r="3.2"/><path d="M16.5 21v-2.2c0-3 3.4-4.8 7.5-4.8s7.5 1.8 7.5 4.8V21z"/><path d="M3.5 21v-1.8c0-2.6 2.7-4.2 6-4.2s6 1.6 6 4.2V21z"/><path d="M32.5 21v-1.8c0-2.6 2.7-4.2 6-4.2s6 1.6 6 4.2V21z"/><rect x="4" y="21" width="40" height="3" rx="1.5"/><rect x="8" y="24" width="2.6" height="7"/><rect x="37.4" y="24" width="2.6" height="7"/></svg>Gathering&nbsp; <span style="white-space:nowrap">8:00&nbsp;PM</span></span>
           <span class="time-line"><svg viewBox="0 0 48 36" fill="currentColor" aria-hidden="true"><rect x="4.4" y="3" width="1.5" height="7"/><rect x="6.7" y="3" width="1.5" height="7"/><rect x="9" y="3" width="1.5" height="7"/><rect x="4.4" y="9" width="6.1" height="2.6"/><rect x="6.6" y="11.6" width="1.7" height="16.4" rx=".85"/><circle cx="24" cy="18" r="10.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="18" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="41" cy="8.5" rx="3.4" ry="5.2"/><rect x="40.15" y="13" width="1.7" height="15" rx=".85"/></svg>Dinner&nbsp; <span style="white-space:nowrap">9:00&nbsp;PM</span></span>
