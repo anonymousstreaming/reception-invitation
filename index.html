@@ -91,7 +91,7 @@ img,svg{display:block;max-width:100%}
 /* ---------- Layout ---------- */
 main{max-width:760px;margin:0 auto;padding:0 20px;position:relative}
 main::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 90% 480px at 50% -60px,rgba(201,162,75,.13),transparent 70%)}
-section{padding:28px 0;text-align:center;position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always}
+section{padding:28px 0;text-align:center;position:relative;min-height:100vh;min-height:100svh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always}
 .eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:var(--gold);margin:0 0 14px}
 h2.sec-title{font-family:var(--disp);font-weight:400;font-size:clamp(26px,6vw,34px);letter-spacing:.06em;color:var(--gold-pale);margin:0 0 10px}
 .awaiting{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--ink-dim);margin:0 0 8px;letter-spacing:.02em}
@@ -255,7 +255,11 @@ footer .fin{font-family:var(--script);font-size:34px;color:var(--gold-pale);marg
 footer p{margin:0;font-size:15px;font-style:italic}
 /* background music: hidden YouTube player + small mute toggle */
 #ytMusic{position:fixed;left:-9999px;top:0;width:2px;height:2px;overflow:hidden;pointer-events:none}
-.music-btn{position:fixed;right:16px;bottom:16px;z-index:90;width:44px;height:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(23,20,16,.88);color:var(--gold-light);display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45);padding:0}
+/* The round music button lives in the top-left corner (inside the
+   device's safe area): every section's heading, card and buttons are
+   centred, so this corner is empty on every device and the button can
+   never sit over a button, a card or a line of text. */
+.music-btn{position:fixed;left:calc(14px + env(safe-area-inset-left));top:calc(14px + env(safe-area-inset-top));z-index:90;width:44px;height:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(23,20,16,.88);color:var(--gold-light);display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45);padding:0}
 body.opened .music-btn{display:flex}
 .music-btn svg{width:20px;height:20px}
 .music-btn .ico-off{display:none}
@@ -282,7 +286,9 @@ body.opened .music-btn{display:flex}
   .drow{padding:12px 4px}
   .drow .v{font-size:18px}
   .scratch-box{height:200px}
-  .cell{min-width:66px;padding:12px 6px 10px}
+  /* countdown: a true 2x2 grid on small screens, never a 3+1 wrap */
+  .count{display:grid;grid-template-columns:repeat(2,minmax(0,118px));gap:10px;justify-content:center}
+  .cell{min-width:0;width:100%;padding:12px 6px 10px}
   .cell b{font-size:28px}
 }
 /* Short screens held sideways (landscape phones): sections keep their
@@ -294,6 +300,96 @@ body.opened .music-btn{display:flex}
   .hero{padding-top:24px;padding-bottom:52px}
   .dove-stage{height:88px;margin-top:8px}
   .dove{width:80px}
+}
+/* Device-height fit: as the screen's real visible height shrinks
+   (small phones, browser toolbars eating into the view, landscape),
+   each section's spacing, padding and type step down a little at a
+   time, so the WHOLE section — heading + card + parents boxes, or
+   details card + buttons — fits inside the one screen it snaps to
+   and nothing is ever cut off. The design, colours and layout are
+   untouched; only sizes follow the height the device actually has. */
+@media (max-height:820px){
+  section{padding:20px 0}
+  .divider{margin:12px auto 20px}
+  .frame{padding:30px 22px}
+  .hero{padding-bottom:96px}
+  .families{margin-top:20px}
+  .btn-row{margin-top:24px}
+}
+@media (max-height:720px){
+  section{padding:14px 0}
+  .eyebrow{margin-bottom:10px}
+  h2.sec-title{font-size:clamp(23px,5.6vw,30px)}
+  .divider{margin:10px auto 16px}
+  .frame{padding:24px 18px}
+  .hero{padding-top:26px;padding-bottom:76px}
+  .dove-stage{height:92px;margin-top:10px}
+  .dove{width:82px}
+  .letter{font-size:17px;line-height:1.6}
+  .letter p{margin-bottom:12px}
+  .letter .dear{font-size:28px}
+  .letter .sign{font-size:26px}
+  .families{gap:12px;margin-top:16px}
+  .family{padding:14px 10px}
+  .family .pname{font-size:24px}
+  .drow{padding:11px 4px}
+  .drow .v{font-size:18.5px}
+  .scratch-box{height:196px}
+  .btn-row{margin-top:20px}
+  .btn{padding:11px 18px}
+  footer{padding-top:28px}
+}
+@media (max-height:600px){
+  section{padding:10px 0}
+  .eyebrow{margin-bottom:8px;font-size:10px}
+  h2.sec-title{font-size:clamp(21px,5.2vw,26px)}
+  .divider{margin:8px auto 12px}
+  .frame{padding:18px 14px}
+  .hero{padding-top:20px;padding-bottom:56px}
+  .names{font-size:clamp(42px,12vw,64px)}
+  .dove-stage{height:76px;margin-top:6px}
+  .dove{width:70px}
+  .hero .together{font-size:16px;margin-top:6px}
+  .hero-please{font-size:15.5px;margin-top:10px}
+  .hero-rule{margin-top:14px}
+  .hero-scroll-cue{margin-top:16px}
+  .letter{font-size:15.5px;line-height:1.5}
+  .letter p{margin-bottom:9px}
+  .letter .dear{font-size:25px}
+  .letter .sign{font-size:23px}
+  .families{gap:10px;margin-top:12px}
+  .family{padding:10px 8px}
+  .family h3{margin-bottom:6px}
+  .family .pname{font-size:21px;line-height:1.3}
+  .drow{padding:8px 2px;gap:12px}
+  .drow .v{font-size:17px}
+  .drow .v small{font-size:14px}
+  .time-line svg{width:30px;height:23px}
+  .time-line+.time-line{margin-top:8px}
+  .scratch-box{height:168px}
+  .scratch-hint,.scratch-done{margin-top:10px}
+  .cell{padding:10px 6px 8px}
+  .cell b{font-size:27px}
+  .btn-row{margin-top:16px;gap:10px}
+  .btn{padding:10px 16px;font-size:12px}
+  .rsvp-note{font-size:16.5px}
+  footer{padding-top:20px}
+  footer .fin{font-size:28px}
+}
+@media (max-height:480px){
+  section{padding:8px 0}
+  .frame{padding:14px 12px}
+  .hero{padding-bottom:44px}
+  .names{font-size:clamp(36px,10vw,52px)}
+  .dove-stage{height:60px}
+  .dove{width:58px}
+  .letter{font-size:14.5px}
+  .letter .dear{font-size:23px}
+  .letter .sign{font-size:21px}
+  .family .pname{font-size:19px}
+  .drow .v{font-size:16px}
+  .scratch-box{height:150px}
+  .cell b{font-size:24px}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
